@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 })
 
 const description =
-    "Portfolio of Do The Vinh, a Fullstack .NET Developer (backend-focused) with 3+ years of ERP/logistics experience and end-to-end delivery of a production ASP.NET Core + Next.js platform."
+    "Portfolio of Do The Vinh, a Fullstack .NET Developer (backend-focused) with 4+ years of ERP/logistics experience and end-to-end delivery of a production ASP.NET Core + Next.js platform."
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: "/",
         title: DEFAULT_TITLE,
         description:
-            "Backend-focused full-stack .NET developer: ASP.NET Core, SQL Server, ReactJS/Next.js; ERP/logistics depth and a production full-stack delivery.",
+            "Backend-focused full-stack .NET developer: ASP.NET Core, SQL Server, WinForms/DevExpress, ReactJS/Next.js; ERP/logistics depth and a production full-stack delivery.",
         siteName: SITE_NAME,
     },
     twitter: {
