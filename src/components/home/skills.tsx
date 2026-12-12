@@ -4,6 +4,7 @@ import { SKILLS } from "@/lib/data"
 const coreCategories = [
     { title: "Backend/Services", skills: SKILLS.backend },
     { title: "Data", skills: SKILLS.data },
+    { title: "Desktop (Client-Server)", skills: SKILLS.desktop },
     { title: "Frontend", skills: SKILLS.frontend },
 ]
 
@@ -11,7 +12,6 @@ const supportingCategories = [
     { title: "Integration & Delivery", skills: SKILLS.integration },
     { title: "Testing & Tooling", skills: SKILLS.testing },
     { title: "AI-Assisted Development", skills: SKILLS.ai },
-    { title: "Legacy Desktop", skills: SKILLS.desktop },
     { title: "Business Domain Knowledge", skills: SKILLS.domain },
 ]
 
@@ -35,7 +35,7 @@ export function Skills() {
                         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foreground/60">
                             Core Strengths
                         </p>
-                        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
                             {coreCategories.map((category) => (
                                 <SkillCategory key={category.title} title={category.title} skills={category.skills} emphasis="core" />
                             ))}
@@ -46,7 +46,7 @@ export function Skills() {
                         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-foreground/60">
                             Delivery, Tooling & Background
                         </p>
-                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             {supportingCategories.map((category) => (
                                 <SkillCategory key={category.title} title={category.title} skills={category.skills} emphasis="supporting" />
                             ))}
