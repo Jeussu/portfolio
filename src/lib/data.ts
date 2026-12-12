@@ -1,10 +1,10 @@
 export const PROFILE = {
     name: "Do The Vinh",
     title: "Fullstack .NET Developer (Backend-focused)",
-    stack: "ASP.NET Core, SQL Server, ReactJS",
-    headline: "Fullstack .NET Developer (Backend-focused) | ASP.NET Core, SQL Server, ReactJS",
+    stack: "ASP.NET Core, SQL Server, WinForms/DevExpress, ReactJS",
+    headline: "Fullstack .NET Developer (Backend-focused) | ASP.NET Core, SQL Server, WinForms/DevExpress, ReactJS",
     supporting:
-        "Backend-focused full-stack .NET developer with 3+ years of experience building ERP and logistics systems across finance, reporting, reconciliation, and workflow-heavy operations.",
+        "Backend-focused full-stack .NET developer with 4+ years of .NET experience, mainly building ERP and logistics systems across finance, reporting, reconciliation, and workflow-heavy operations, from ASP.NET Core services to WinForms/DevExpress client-server applications.",
     location: "Hanoi, Vietnam",
     summary:
         "Strong in C#, ASP.NET Core, EF Core, SQL Server/MySQL, OOP/design patterns, and service integration (REST, WCF/SOAP); improved heavy reporting runtime by about 40% and reduced DB cost by about 30%. Delivered a paid production full-stack platform end to end as sole engineer (ASP.NET Core 10 + Next.js/React), using AI coding agents under spec-first, CI-gated review.",
@@ -65,15 +65,12 @@ export const SKILLS = {
     integration: [
         "REST",
         "WCF/SOAP",
-        "RabbitMQ",
-        "MassTransit (basic)",
         "Docker Compose",
         "nginx",
         "GitHub Actions (CI)",
     ],
     testing: [
         "xUnit",
-        "Moq",
         "Playwright",
         "Git/GitHub",
         "TFS (basic)",
@@ -188,10 +185,10 @@ export const PROJECTS = [
         slug: "mini-h2all",
         title: "Mini H2ALL (Capstone)",
         relevance:
-            "Capstone project covering a .NET Web API with EF Core and PostgreSQL, messaging with RabbitMQ/MassTransit, Docker Compose, and 40+ xUnit tests.",
+            "Capstone project covering a .NET Web API with EF Core and PostgreSQL, Docker Compose, and 40+ xUnit tests.",
         description:
-            "Capstone project built with .NET Web API, EF Core, PostgreSQL, RabbitMQ/MassTransit, and Docker Compose, covered by 40+ xUnit tests. Included as capstone work, not enterprise production.",
-        tags: [".NET Web API", "EF Core", "PostgreSQL", "RabbitMQ/MassTransit", "Docker Compose", "xUnit"],
+            "Capstone project built with .NET Web API, EF Core, PostgreSQL, and Docker Compose, covered by 40+ xUnit tests. Included as capstone work, not enterprise production.",
+        tags: [".NET Web API", "EF Core", "PostgreSQL", "Docker Compose", "xUnit"],
         links: {},
         status: "Capstone",
         featured: false,

@@ -1,6 +1,6 @@
 # Do The Vinh Portfolio
 
-Case-study-led portfolio for Do The Vinh, a Fullstack .NET Developer (Backend-focused) working with ASP.NET Core, SQL Server, and ReactJS. The site is centered on two case studies, H2ALL / FastLink (enterprise ERP/logistics) and Thuý Nga Wedding & Event (end-to-end production full-stack delivery), with supporting project, experience, and contact pages around them.
+Case-study-led portfolio for Do The Vinh, a Fullstack .NET Developer (Backend-focused) working with ASP.NET Core, SQL Server, WinForms/DevExpress, and ReactJS. The site is centered on two case studies, H2ALL / FastLink (enterprise ERP/logistics) and Thuý Nga Wedding & Event (end-to-end production full-stack delivery), with supporting project, experience, and contact pages around them.
 
 ## Live Demo
 

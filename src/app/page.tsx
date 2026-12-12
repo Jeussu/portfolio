@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
     description:
-        "Portfolio of Do The Vinh, a Fullstack .NET Developer (backend-focused) with 3+ years of ERP/logistics experience and end-to-end delivery of a production ASP.NET Core + Next.js platform.",
+        "Portfolio of Do The Vinh, a Fullstack .NET Developer (backend-focused) with 4+ years of .NET experience (mainly ERP/logistics) and end-to-end delivery of a production ASP.NET Core + Next.js platform.",
     path: "/",
 })
 
