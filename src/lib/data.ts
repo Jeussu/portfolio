@@ -65,15 +65,12 @@ export const SKILLS = {
     integration: [
         "REST",
         "WCF/SOAP",
-        "RabbitMQ",
-        "MassTransit (basic)",
         "Docker Compose",
         "nginx",
         "GitHub Actions (CI)",
     ],
     testing: [
         "xUnit",
-        "Moq",
         "Playwright",
         "Git/GitHub",
         "TFS (basic)",
@@ -188,10 +185,10 @@ export const PROJECTS = [
         slug: "mini-h2all",
         title: "Mini H2ALL (Capstone)",
         relevance:
-            "Capstone project covering a .NET Web API with EF Core and PostgreSQL, messaging with RabbitMQ/MassTransit, Docker Compose, and 40+ xUnit tests.",
+            "Capstone project covering a .NET Web API with EF Core and PostgreSQL, Docker Compose, and 40+ xUnit tests.",
         description:
-            "Capstone project built with .NET Web API, EF Core, PostgreSQL, RabbitMQ/MassTransit, and Docker Compose, covered by 40+ xUnit tests. Included as capstone work, not enterprise production.",
-        tags: [".NET Web API", "EF Core", "PostgreSQL", "RabbitMQ/MassTransit", "Docker Compose", "xUnit"],
+            "Capstone project built with .NET Web API, EF Core, PostgreSQL, and Docker Compose, covered by 40+ xUnit tests. Included as capstone work, not enterprise production.",
+        tags: [".NET Web API", "EF Core", "PostgreSQL", "Docker Compose", "xUnit"],
         links: {},
         status: "Capstone",
         featured: false,
