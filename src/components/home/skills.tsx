@@ -25,8 +25,8 @@ export function Skills() {
                     </p>
                     <h2 className="text-3xl font-black tracking-tight md:text-4xl">Backend depth first, full-stack delivery proven</h2>
                     <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                        Core .NET backend and data skills from enterprise ERP/logistics work, plus the frontend, testing, and
-                        delivery tools used to ship a production full-stack platform.
+                        Core .NET backend, data, and desktop (client-server) skills from enterprise ERP/logistics work, plus the
+                        frontend, testing, and delivery tools used to ship a production full-stack platform.
                     </p>
                 </div>
 

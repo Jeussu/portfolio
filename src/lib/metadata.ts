@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import { PROFILE } from "@/lib/data"
 
-export const DEFAULT_TITLE = `${PROFILE.name} | ${PROFILE.headline}`
+export const DEFAULT_TITLE = `${PROFILE.name} | ${PROFILE.title}`
 export const SITE_NAME = `${PROFILE.name} Portfolio`
 
 // Per-page metadata: canonical URL plus Open Graph and Twitter tags that match the page instead of the home page.
