@@ -13,11 +13,12 @@ type ScreenProps = {
     alt: string
     // Width of the image from 48rem on, as in the sizes attribute.
     sizes?: string
-    loading?: "eager" | "lazy"
+    // For a screen that is visible as soon as the page opens. Any other one loads when the visitor gets close to it.
+    priority?: boolean
 }
 
 // Phones get a capture made at 390 px, because a scaled-down desktop screen would be unreadable there.
-export function Screen({ id, alt, sizes = PAGE_WIDTH, loading = "lazy" }: ScreenProps) {
+export function Screen({ id, alt, sizes = PAGE_WIDTH, priority = false }: ScreenProps) {
     const file = `/images/thuy-nga/${id}`
     const wide = staticImageProps({
         src: `${file}.webp`,
@@ -39,7 +40,13 @@ export function Screen({ id, alt, sizes = PAGE_WIDTH, loading = "lazy" }: Screen
     return (
         <picture>
             <source media="(min-width: 48rem)" srcSet={wide.srcSet} sizes={wide.sizes} width={1920} height={1200} />
-            <img {...phone} alt={alt} loading={loading} className="h-full w-full object-cover object-top" />
+            <img
+                {...phone}
+                alt={alt}
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : undefined}
+                className="h-full w-full object-cover object-top"
+            />
         </picture>
     )
 }
@@ -58,12 +65,12 @@ export function ScreenFrame({ className, children }: { className?: string; child
     )
 }
 
-export function WebsiteScreen({ sizes }: { sizes?: string }) {
+export function WebsiteScreen({ sizes, priority }: Pick<ScreenProps, "sizes" | "priority">) {
     const website = SHOWCASE.views.find(({ id }) => id === "website")
     return (
         <WebsiteTransition>
             <ScreenFrame>
-                <Screen id="website" alt={website?.alt ?? ""} sizes={sizes} />
+                <Screen id="website" alt={website?.alt ?? ""} sizes={sizes} priority={priority} />
             </ScreenFrame>
         </WebsiteTransition>
     )

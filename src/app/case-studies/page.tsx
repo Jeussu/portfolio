@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const caseStudies = [
-    { ...THUY_NGA, visual: <WebsiteScreen sizes={FEATURE_VISUAL_WIDTH} /> },
+    { ...THUY_NGA, visual: <WebsiteScreen sizes={FEATURE_VISUAL_WIDTH} priority /> },
     { ...H2ALL, visual: <LayerPath layers={H2ALL.layers} depth={H2ALL.layers.length - 1} all className="max-w-[44rem]" /> },
 ]
 
