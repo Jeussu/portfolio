@@ -74,6 +74,12 @@ export default function RootLayout({
             suppressHydrationWarning
         >
             <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+                <a
+                    href="#main"
+                    className="sr-only rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:px-4 focus:py-3"
+                >
+                    Skip to content
+                </a>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
@@ -86,7 +92,9 @@ export default function RootLayout({
                 >
                     <MotionProvider>
                         <Navbar />
-                        <main className="flex flex-1 flex-col">{children}</main>
+                        <main id="main" tabIndex={-1} className="flex flex-1 scroll-mt-14 flex-col outline-none">
+                            {children}
+                        </main>
                         <Footer />
                     </MotionProvider>
                 </ThemeProvider>
