@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
 
-import { buildRail, movePulse, NodeGlow, Rail } from "@/components/home/rail"
-import { ViewSwitch } from "@/components/home/view-switch"
+import { buildRail, movePulse, NodeGlow, Rail } from "@/components/shared/rail"
+import { ViewSwitch } from "@/components/shared/view-switch"
 import { Button } from "@/components/ui/button"
 import { TextLink } from "@/components/ui/text-link"
 import { TRACE_SYSTEMS } from "@/lib/data"
+import { LEG_MS, positionAt } from "@/lib/pace"
 import { tween } from "@/lib/tween"
 import { cn } from "@/lib/utils"
 
@@ -14,11 +15,8 @@ const LAST = 3
 const VERTICAL = buildRail({ rows: 4, gap: 20 })
 const STEPPED = buildRail({ rows: 4, gap: 36, step: 64 })
 
-// One round trip in node units: down to the database and back, with a short stop at every node.
+// One round trip in node units: down to the database and back.
 const STOPS = [0, 1, 2, 3, 2, 1, 0]
-const STOP_MS = 150
-const HOP_MS = 400
-const LEG_MS = STOP_MS + HOP_MS
 const ROUND_TRIP_MS = LEG_MS * (STOPS.length - 1)
 
 // A node counts as reached slightly before the pulse is centred on its dot.
@@ -81,7 +79,7 @@ export function RequestTrace() {
             stopRef.current = tween(
                 ROUND_TRIP_MS,
                 (progress) => {
-                    const position = positionAt(progress * ROUND_TRIP_MS)
+                    const position = positionAt(progress * ROUND_TRIP_MS, STOPS)
                     movePulse(stage, position / LAST)
                     const depth = Math.floor(position + REACH)
                     setTrace((current) => (current.depth === depth ? current : { mode: "travelling", depth }))
@@ -203,12 +201,4 @@ export function RequestTrace() {
             </p>
         </section>
     )
-}
-
-// Where the pulse is, in node units, after the given time: wait at a stop, then ease to the next one.
-function positionAt(ms: number) {
-    const leg = Math.min(Math.floor(ms / LEG_MS), STOPS.length - 2)
-    const t = Math.min(Math.max((ms - leg * LEG_MS - STOP_MS) / HOP_MS, 0), 1)
-    const eased = t * t * (3 - 2 * t)
-    return STOPS[leg] + (STOPS[leg + 1] - STOPS[leg]) * eased
 }

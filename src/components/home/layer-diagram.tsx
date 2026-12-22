@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 
-import { buildRail, NodeGlow, Rail } from "@/components/home/rail"
+import { buildRail, NodeGlow, Rail } from "@/components/shared/rail"
+import { observeReached } from "@/lib/reached"
 
 type LayerDiagramProps = {
     layers: string[]
@@ -19,21 +20,7 @@ export function LayerDiagram({ layers, stepLayers }: LayerDiagramProps) {
         const steps = ref.current?.closest("section")?.querySelectorAll("[data-step]")
         if (!steps) return
 
-        // The observed area is everything above the middle of the screen, however far up. The steps in it are the ones
-        // that were reached, also after a jump to another part of the page.
-        const reached = new Set<Element>()
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const { isIntersecting, target } of entries) {
-                    if (isIntersecting) reached.add(target)
-                    else reached.delete(target)
-                }
-                setStep(Math.max(reached.size - 1, 0))
-            },
-            { rootMargin: "1000000px 0px -50%" }
-        )
-        steps.forEach((element) => observer.observe(element))
-        return () => observer.disconnect()
+        return observeReached(steps, "50%", (count) => setStep(Math.max(count - 1, 0)))
     }, [])
 
     const last = layers.length - 1
