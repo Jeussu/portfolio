@@ -379,6 +379,36 @@ export const PROJECTS = [
     },
 ]
 
+// The short project list on the home page. Stack, links and notes come from PROJECTS.
+export const HOME_PROJECTS = [
+    {
+        slug: "nzwalks-web-api",
+        name: "NZWalks",
+        summary:
+            "An ASP.NET Core 8 Web API for regions, walks, authentication, and image upload, with a server-rendered MVC UI that manages regions through it.",
+        image: {
+            src: "/images/projects/nzwalks.webp",
+            alt: "Swagger page of the NZ Walks API, listing its authentication, image upload, and health endpoints.",
+        },
+    },
+    {
+        slug: "bulkybook-v2",
+        name: "BulkyBook (v2)",
+        summary:
+            "An earlier ASP.NET Core MVC project with identity, admin workflows, reporting, and Stripe-backed checkout.",
+        image: {
+            src: "/images/projects/bulkybook.webp",
+            alt: "Home page of the BulkyBook shop: a featured collection of technical books above a search form with filters.",
+        },
+    },
+    {
+        slug: "mini-h2all",
+        name: "Mini H2ALL",
+        summary: "A capstone .NET Web API with EF Core, PostgreSQL, and Docker Compose, covered by 40+ xUnit tests.",
+        image: null,
+    },
+]
+
 export const EXPERIENCE = [
     {
         company: "Thuý Nga Wedding & Event",

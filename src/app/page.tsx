@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 
+import { Closing } from "@/components/home/closing"
 import { Hero } from "@/components/home/hero"
 import { ImpactMetrics } from "@/components/home/impact-metrics"
+import { OtherProjects } from "@/components/home/other-projects"
 import { ReportTrace } from "@/components/home/report-trace"
 import { Showcase } from "@/components/home/showcase"
 import { Skills } from "@/components/home/skills"
-import { FeaturedProjects } from "@/components/home/featured-projects"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
@@ -22,7 +23,8 @@ export default function Home() {
       <ReportTrace />
       <Showcase />
       <Skills />
-      <FeaturedProjects />
+      <OtherProjects />
+      <Closing />
     </>
   )
 }
