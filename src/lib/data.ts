@@ -184,6 +184,58 @@ export const REPORT_TRACE: { title: string; intro: string; layers: string[]; ste
     caseStudy: "/case-studies/h2all-fastlink",
 }
 
+export type ShowcaseView = {
+    id: "website" | "leads" | "quotations" | "payments" | "calendar"
+    name: string
+    caption: string
+    // True for both the wide and the phone screenshot.
+    alt: string
+    demoData: boolean
+}
+
+// Each view has two images in public/images/thuy-nga: <id>.webp and <id>-phone.webp.
+export const SHOWCASE: { title: string; intro: string; views: ShowcaseView[] } = {
+    title: "Thuý Nga Wedding & Event",
+    intro: "A public website, CMS, and CRM for a wedding and event decoration business in Hanoi. I was the sole engineer, from requirements to public go-live on 22 October 2026.",
+    views: [
+        {
+            id: "website",
+            name: "Public website",
+            caption: "Server-rendered pages that the business maintains through its own CMS.",
+            alt: "Home page of the Thuý Nga website: the business name over a close-up photo of white and red flowers.",
+            demoData: false,
+        },
+        {
+            id: "leads",
+            name: "Leads",
+            caption: "Submissions are idempotent, and each lead converts to a customer and an event exactly once.",
+            alt: "Lead list in the admin: requests with their sender, event type, event date, district, and status.",
+            demoData: true,
+        },
+        {
+            id: "quotations",
+            name: "Quotations",
+            caption: "Totals, discounts, and deposits are calculated on the server in whole đồng.",
+            alt: "Quotation in the admin: numbered decoration items with their quantity, unit price, and line total.",
+            demoData: true,
+        },
+        {
+            id: "payments",
+            name: "Payments",
+            caption: "A recorded payment is cancelled and re-recorded, never edited, and the balance is derived on every read.",
+            alt: "Event page in the admin: a total of 31,000,000 đồng, 21,300,000 recorded, 9,700,000 remaining, and the payment history.",
+            demoData: true,
+        },
+        {
+            id: "calendar",
+            name: "Calendar",
+            caption: "Consultations and site surveys appear in one month view.",
+            alt: "Month calendar in the admin: January 2027 with consultations, site surveys, and events marked on their days.",
+            demoData: true,
+        },
+    ],
+}
+
 const SOMEE_NOTE = "Free hosting, HTTP only — may take ~10 s to load."
 
 export const PROJECTS = [
