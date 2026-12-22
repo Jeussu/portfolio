@@ -19,6 +19,39 @@ export const PROFILE = {
 
 export const SITE_URL = "https://vinh-portfolio-self.vercel.app"
 
+// The two systems with a case study: what every page that mentions them shows.
+export const THUY_NGA = {
+    name: "Thuý Nga Wedding & Event",
+    caseStudy: "/case-studies/thuy-nga-wedding",
+    live: "https://thuyngawedding.vn/",
+    // A public, documentation-only repository.
+    showcaseRepo: "https://github.com/Jeussu/thuynga-wedding-showcase",
+    ownership:
+        "Full ownership of a smaller system: scope, architecture, security, testing, deployment, and production delivery.",
+    summary:
+        "A client platform in production for a wedding and event decoration business in Hanoi: a public Vietnamese website plus an internal CMS and CRM for leads, customers, events, appointments, quotations with PDF output, and payment tracking. I was the sole engineer from requirements to go-live, including architecture, security, testing, and deployment, with 2FA, idempotent workflows, real-database integration tests, and Playwright E2E tests in CI.",
+    stack: "ASP.NET Core 10, EF Core 10, SQL Server, Next.js\u00a016, React 19, TypeScript, xUnit, Playwright, GitHub Actions",
+    sourceNote: "The production source code is private. The showcase repository is a documentation-only case study.",
+}
+
+export const THUY_NGA_LINKS = [
+    { label: "Read the case study", href: THUY_NGA.caseStudy },
+    { label: "Open the live site", href: THUY_NGA.live },
+    { label: "Showcase repository", href: THUY_NGA.showcaseRepo },
+]
+
+export const H2ALL = {
+    name: "H2ALL / FastLink",
+    caseStudy: "/case-studies/h2all-fastlink",
+    ownership:
+        "Assigned work inside a large enterprise platform: reporting, reconciliation, and tracing from WinForms to SQL.",
+    summary:
+        "Assigned finance, import, reporting, and reconciliation work inside a large enterprise ERP/logistics platform built on WinForms clients and hybrid WCF / Web API services. I did not own the full platform.",
+    stack: ".NET / C#, WinForms / WPF, WCF + Web API, SQL Server / MySQL",
+    // From the client down to the database.
+    layers: ["WinForms / WPF client", "WCF + Web API + wrappers", "Handler and business logic", "Data layer and database"],
+}
+
 export const METRICS = [
     {
         value: "~40%",
@@ -100,8 +133,8 @@ export const DOMAIN_KNOWLEDGE =
 
 // The work on the skills section of the home page, with the role or kind of project it was.
 export const WORK = [
-    { id: "h2all", name: "H2ALL / FastLink", note: "HNC International JSC" },
-    { id: "thuy-nga", name: "Thuý Nga Wedding & Event", note: "Sole engineer" },
+    { id: "h2all", name: H2ALL.name, note: "HNC International JSC" },
+    { id: "thuy-nga", name: THUY_NGA.name, note: "Sole engineer" },
     { id: "fpt", name: "FPT Software", note: "Petronas, oil and gas" },
     { id: "nzwalks", name: "NZWalks", note: "Backend practice project" },
     { id: "bulkybook", name: "BulkyBook (v2)", note: "Earlier MVC project" },
@@ -156,13 +189,6 @@ export const SKILL_USE: Partial<Record<Skill, readonly WorkId[]>> = {
     "ClickOnce Deployment": ["h2all"],
 }
 
-export const THUY_NGA_LINKS = {
-    live: "https://thuyngawedding.vn/",
-    // Public documentation-only showcase repository; null makes the UI show an unpublished note instead of a link.
-    showcaseRepo: "https://github.com/Jeussu/thuynga-wedding-showcase" as string | null,
-    caseStudy: "/case-studies/thuy-nga-wedding",
-}
-
 export type TraceNode = { title: string; description: string }
 
 export type TraceSystem = {
@@ -176,8 +202,8 @@ export type TraceSystem = {
 export const TRACE_SYSTEMS: [TraceSystem, TraceSystem] = [
     {
         id: "h2all-fastlink",
-        name: "H2ALL / FastLink",
-        caseStudy: "/case-studies/h2all-fastlink",
+        name: H2ALL.name,
+        caseStudy: H2ALL.caseStudy,
         nodes: [
             { title: "WinForms / WPF client", description: "Operational screens and reporting" },
             { title: "WCF + Web API", description: "Service wrappers and endpoints" },
@@ -187,8 +213,8 @@ export const TRACE_SYSTEMS: [TraceSystem, TraceSystem] = [
     },
     {
         id: "thuy-nga-wedding",
-        name: "Thuý Nga Wedding & Event",
-        caseStudy: THUY_NGA_LINKS.caseStudy,
+        name: THUY_NGA.name,
+        caseStudy: THUY_NGA.caseStudy,
         nodes: [
             { title: "Next.js 16", description: "Public website and admin UI" },
             { title: "ASP.NET Core 10 API", description: "Authentication, antiforgery, rate limiting" },
@@ -208,7 +234,7 @@ export type ReportStep = {
 export const REPORT_TRACE: { title: string; intro: string; layers: string[]; steps: ReportStep[]; caseStudy: string } = {
     title: "Tracing an import debt report from screen to SQL",
     intro: "H2ALL / FastLink is a large, long-lived logistics ERP. This was assigned work inside it, not ownership of the whole platform.",
-    layers: ["WinForms client", "Wrappers, WCF / Web API", "Handler and BL", "DL and SQL"],
+    layers: H2ALL.layers,
     steps: [
         {
             title: "The report",
@@ -236,7 +262,7 @@ export const REPORT_TRACE: { title: string; intro: string; layers: string[]; ste
             layer: "all",
         },
     ],
-    caseStudy: "/case-studies/h2all-fastlink",
+    caseStudy: H2ALL.caseStudy,
 }
 
 export type ShowcaseView = {
@@ -250,7 +276,7 @@ export type ShowcaseView = {
 
 // Each view has two images in public/images/thuy-nga: <id>.webp and <id>-phone.webp.
 export const SHOWCASE: { title: string; intro: string; views: ShowcaseView[] } = {
-    title: "Thuý Nga Wedding & Event",
+    title: THUY_NGA.name,
     intro: "A public website, CMS, and CRM for a wedding and event decoration business in Hanoi. I was the sole engineer, from requirements to public go-live on 22 October 2026.",
     views: [
         {
@@ -291,126 +317,73 @@ export const SHOWCASE: { title: string; intro: string; views: ShowcaseView[] } =
     ],
 }
 
-const SOMEE_NOTE = "Free hosting, HTTP only — may take ~10 s to load."
+const SOMEE_NOTE = "Free hosting, HTTP only. The demo may take ~10 s to load."
 
-export const PROJECTS = [
-    {
-        slug: "thuy-nga-wedding",
-        title: "Thuý Nga Wedding & Event",
-        relevance:
-            "Sole engineer from requirements to go-live: architecture, security, testing, and deployment on ASP.NET Core 10 and Next.js 16, with 2FA, idempotent workflows, real-database integration tests, and Playwright E2E in CI.",
-        description:
-            "Production platform for a Hanoi wedding and event decoration business: a public Vietnamese website plus an internal CMS and CRM covering leads, customers, events, appointments, quotations with PDF output, and payment tracking.",
-        tags: ["ASP.NET Core 10", "EF Core", "SQL Server", "Next.js 16", "TypeScript", "2FA", "xUnit", "Playwright", "GitHub Actions"],
-        links: {
-            live: THUY_NGA_LINKS.live,
-            liveLabel: "Live Site",
-            caseStudy: THUY_NGA_LINKS.caseStudy,
-            more: THUY_NGA_LINKS.showcaseRepo
-                ? [{ label: "Showcase Repo", href: THUY_NGA_LINKS.showcaseRepo }]
-                : undefined,
-        },
-        linkNote: THUY_NGA_LINKS.showcaseRepo
-            ? "Production source code is private; the showcase repository is a documentation-only case study."
-            : "Production source code is private. A public showcase repository is in preparation.",
-        status: "Client Production Delivery",
-        featured: true,
-        spotlight: true,
-    },
-    {
-        slug: "nzwalks-web-api",
-        title: "NZWalks",
-        relevance:
-            "Shows progression beyond basic API scaffolding into CRUD APIs, JWT auth, EF Core with SQL Server, image upload, and API/UI integration in a small multi-project .NET solution.",
-        description:
-            "ASP.NET Core 8 solution with a Web API for regions, walks, authentication, and image upload, plus a server-rendered MVC UI that currently manages regions through the API.",
-        tags: ["ASP.NET Core 8", "Web API", "MVC UI", "EF Core", "SQL Server", "JWT"],
-        links: {
-            live: "http://vinh-nzwalks-api.somee.com/swagger",
-            github: "https://github.com/Jeussu/NZWalks",
-        },
-        linkNote: SOMEE_NOTE,
-        status: "Backend Practice Project",
-        featured: true,
-    },
-    {
-        slug: "bulkybook-v2",
-        title: "BulkyBook (v2)",
-        relevance:
-            "Earlier public ASP.NET Core MVC practice project that helped establish the web/backend foundation before moving deeper into APIs.",
-        description:
-            "Earlier supporting ASP.NET Core MVC project covering identity, admin workflows, reporting, and Stripe-backed checkout flows.",
-        tags: ["ASP.NET Core MVC", "C#", "MySQL", "Identity", "Stripe", "Reporting"],
-        links: {
-            live: "http://vinh-bulkybook.somee.com/",
-            github: "https://github.com/Jeussu/BulkyBook1",
-        },
-        linkNote: SOMEE_NOTE,
-        status: "Earlier MVC Project",
-        featured: true,
-    },
-    {
-        slug: "portfolio-v1-to-v2",
-        title: "Portfolio Website (V1 -> V2)",
-        relevance:
-            "Shows portfolio engineering, content hierarchy, and recruiter-facing UI refinement in support of a backend-focused full-stack .NET profile.",
-        description:
-            "A self-directed portfolio rebuild that evolved from a static HTML/CSS/JavaScript site into a structured Next.js/TypeScript experience with clearer recruiter-facing messaging, stronger case-study presentation, and better positioning for full-stack .NET roles with a backend focus. The two public repositories document that progression from the earlier version to the current portfolio.",
-        tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Vercel"],
-        links: {
-            live: "https://vinh-portfolio-self.vercel.app",
-            github: "https://github.com/Jeussu/portfolio",
-            more: [
-                {
-                    label: "V1 Repo",
-                    href: "https://github.com/Jeussu/portfolio-website",
-                },
-            ],
-        },
-        status: "Portfolio Engineering",
-        featured: false,
-    },
-    {
-        slug: "mini-h2all",
-        title: "Mini H2ALL (Capstone)",
-        relevance:
-            "Capstone project covering a .NET Web API with EF Core and PostgreSQL, Docker Compose, and 40+ xUnit tests.",
-        description:
-            "Capstone project built with .NET Web API, EF Core, PostgreSQL, and Docker Compose, covered by 40+ xUnit tests. Included as capstone work, not enterprise production.",
-        tags: [".NET Web API", "EF Core", "PostgreSQL", "Docker Compose", "xUnit"],
-        links: {},
-        status: "Capstone",
-        featured: false,
-    },
-]
+export type Project = {
+    slug: string
+    name: string
+    summary: string
+    stack: string
+    code?: string
+    demo?: string
+    // Code of an earlier version.
+    firstVersion?: string
+    note?: string
+    image?: { src: string; alt: string }
+    // Also listed on the home page.
+    onHome: boolean
+}
 
-// The short project list on the home page. Stack, links and notes come from PROJECTS.
-export const HOME_PROJECTS = [
+// Projects without a case study, in the order they are shown.
+export const PROJECTS: Project[] = [
     {
         slug: "nzwalks-web-api",
         name: "NZWalks",
         summary:
-            "An ASP.NET Core 8 Web API for regions, walks, authentication, and image upload, with a server-rendered MVC UI that manages regions through it.",
+            "A backend practice project: a small multi-project ASP.NET Core 8 solution. Its Web API offers CRUD for regions and walks, JWT authentication, and image upload on EF Core and SQL Server, and a server-rendered MVC UI currently manages regions through it.",
+        stack: "ASP.NET Core 8, Web API, MVC UI, EF Core, SQL Server, JWT",
+        code: "https://github.com/Jeussu/NZWalks",
+        demo: "http://vinh-nzwalks-api.somee.com/swagger",
+        note: SOMEE_NOTE,
         image: {
             src: "/images/projects/nzwalks.webp",
             alt: "Swagger page of the NZ Walks API, listing its authentication, image upload, and health endpoints.",
         },
+        onHome: true,
     },
     {
         slug: "bulkybook-v2",
         name: "BulkyBook (v2)",
         summary:
-            "An earlier ASP.NET Core MVC project with identity, admin workflows, reporting, and Stripe-backed checkout.",
+            "An earlier ASP.NET Core MVC practice project with identity, admin workflows, reporting, and Stripe-backed checkout. It helped me build a web and backend foundation before I moved deeper into APIs.",
+        stack: "ASP.NET Core MVC, C#, MySQL, Identity, Stripe, Reporting",
+        code: "https://github.com/Jeussu/BulkyBook1",
+        demo: "http://vinh-bulkybook.somee.com/",
+        note: SOMEE_NOTE,
         image: {
             src: "/images/projects/bulkybook.webp",
             alt: "Home page of the BulkyBook shop: a featured collection of technical books above a search form with filters.",
         },
+        onHome: true,
+    },
+    {
+        slug: "portfolio-v1-to-v2",
+        name: "Portfolio Website",
+        summary:
+            "This website, a self-directed rebuild from a static HTML, CSS, and JavaScript site to a structured Next.js and TypeScript application with case studies. The two public repositories document that progression.",
+        stack: "Next.js 16, React 19, TypeScript, Tailwind CSS, Vercel",
+        code: "https://github.com/Jeussu/portfolio",
+        firstVersion: "https://github.com/Jeussu/portfolio-website",
+        onHome: false,
     },
     {
         slug: "mini-h2all",
         name: "Mini H2ALL",
-        summary: "A capstone .NET Web API with EF Core, PostgreSQL, and Docker Compose, covered by 40+ xUnit tests.",
-        image: null,
+        summary:
+            "A capstone .NET Web API with EF Core, PostgreSQL, and Docker Compose, covered by 40+ xUnit tests. It is capstone work, not enterprise production.",
+        stack: ".NET Web API, EF Core, PostgreSQL, Docker Compose, xUnit",
+        note: "No public repo or demo is shared for this capstone.",
+        onHome: true,
     },
 ]
 
@@ -426,12 +399,12 @@ export const H2ALL_JOB = {
         "Optimized heavy reporting flows through batching, indexing, stored-procedure refactoring, and execution-plan analysis, improving runtime by about 40% and reducing DB query cost by about 30%.",
         "Handled large search result sets (30k+ rows per search) by chunking queries, pushing filtering and aggregation to SQL, and optimizing in-memory joins.",
     ],
-    links: [{ label: "Case Study", href: "/case-studies/h2all-fastlink" }],
+    links: [{ label: "Read the case study", href: H2ALL.caseStudy }],
 }
 
 export const EXPERIENCE = [
     {
-        company: "Thuý Nga Wedding & Event",
+        company: THUY_NGA.name,
         role: "Freelance Fullstack .NET Developer (Sole Engineer)",
         period: "09/2026 - Present",
         tech: "ASP.NET Core 10 (modular monolith), EF Core 10, SQL Server, Next.js 16, React, TypeScript, Docker, nginx, GitHub Actions",
@@ -441,11 +414,7 @@ export const EXPERIENCE = [
             "Frontend: server-rendered public pages with per-page SEO metadata; admin data tables with filters and pagination, validated quotation/payment forms, and a review-then-confirm lead conversion flow.",
             "Released through GitHub Actions CI gates (1,900+ xUnit tests on real SQL Server, 60+ Playwright E2E specs), staging/UAT, and rollback-ready releases; AI-assisted with Claude Code under PR review.",
         ],
-        links: [
-            { label: "Live Site", href: THUY_NGA_LINKS.live },
-            { label: "Case Study", href: THUY_NGA_LINKS.caseStudy },
-            ...(THUY_NGA_LINKS.showcaseRepo ? [{ label: "GitHub Showcase", href: THUY_NGA_LINKS.showcaseRepo }] : []),
-        ],
+        links: THUY_NGA_LINKS,
     },
     H2ALL_JOB,
     {
@@ -463,28 +432,31 @@ export const EXPERIENCE = [
 
 export const CERTIFICATES = [
     {
-        category: "Certification",
-        title: "Build ASP.NET Core Web API (.NET 8)",
-        issuer: "Udemy · Sameer Saini",
-        date: "Apr 2026",
-        description:
-            "18-hour course covering ASP.NET Core Web API fundamentals, routing, controllers, validation, and backend API structure.",
-        image: "/images/certificates/aspnet-core-web-api-udemy-2026.jpg",
-    },
-    {
-        category: "Certification",
-        title: "Responsive Portfolio Website HTML5, CSS3, JavaScript",
-        issuer: "Udemy · Cheetah Academy",
-        date: "Dec 2025",
-        description: "12-hour course on responsive layouts with HTML5, CSS3, and JavaScript.",
-        image: "/images/certificates/responsive-portfolio-udemy-2025.jpg",
-    },
-    {
-        category: "Education",
         title: "BSc (Hons) Computing",
         issuer: "University of Greenwich",
         date: "2019 - 2022",
         description: "Undergraduate computing degree covering software, systems, and core engineering foundations.",
         image: "/images/certificates/greenwich-bachelor.png",
+        width: 709,
+        height: 1024,
+    },
+    {
+        title: "Build ASP.NET Core Web API (.NET 8)",
+        issuer: "Udemy, Sameer Saini",
+        date: "Apr 2026",
+        description:
+            "18-hour course covering ASP.NET Core Web API fundamentals, routing, controllers, validation, and backend API structure.",
+        image: "/images/certificates/aspnet-core-web-api-udemy-2026.jpg",
+        width: 1600,
+        height: 1190,
+    },
+    {
+        title: "Responsive Portfolio Website HTML5, CSS3, JavaScript",
+        issuer: "Udemy, Cheetah Academy",
+        date: "Dec 2025",
+        description: "12-hour course on responsive layouts with HTML5, CSS3, and JavaScript.",
+        image: "/images/certificates/responsive-portfolio-udemy-2025.jpg",
+        width: 1600,
+        height: 1190,
     },
 ]

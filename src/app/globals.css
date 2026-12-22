@@ -165,6 +165,12 @@
     @apply border-border;
   }
 
+  /* The page behind an open dialog stays where it is. The gutter keeps the space of the scrollbar. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply bg-background text-foreground;
   }

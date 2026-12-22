@@ -1,7 +1,23 @@
-// A term and its description side by side, separated by hairlines.
-export function Rows({ rows }: { rows: { term: string; text: string }[] }) {
+import { cn } from "@/lib/utils"
+
+// Short facts, each under its label. One column unless the class names say otherwise.
+export function Facts({ facts, className }: { facts: { label: string; value: React.ReactNode }[]; className?: string }) {
     return (
-        <dl className="mt-6 max-w-[52rem] border-b border-border">
+        <dl className={cn("grid content-start gap-x-10", className)}>
+            {facts.map(({ label, value }) => (
+                <div key={label} className="border-t border-border py-4">
+                    <dt className="text-sm text-muted-foreground">{label}</dt>
+                    <dd className="mt-1 text-pretty">{value}</dd>
+                </div>
+            ))}
+        </dl>
+    )
+}
+
+// A term and its description side by side, separated by hairlines.
+export function Rows({ rows, className }: { rows: { term: string; text: React.ReactNode }[]; className?: string }) {
+    return (
+        <dl className={cn("mt-6 max-w-[52rem] border-b border-border", className)}>
             {rows.map(({ term, text }) => (
                 <div
                     key={term}

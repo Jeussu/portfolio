@@ -37,6 +37,7 @@ export function ReportTrace() {
                         <TextLink href={caseStudy}>Read the H2ALL / FastLink case study</TextLink>
                     </p>
                 </div>
+                {/* The steps name their layer in text, so assistive technology does not need the diagram. */}
                 <LayerDiagram layers={layers} stepLayers={steps.map(({ layer }) => layer)} />
             </div>
         </section>

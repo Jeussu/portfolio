@@ -1,8 +1,8 @@
 import { Walkthrough } from "@/components/home/walkthrough"
+import { LinkRow } from "@/components/shared/link-row"
 import { Screen, ScreenFrame, WebsiteTransition } from "@/components/shared/screen"
 import { ViewSwitch } from "@/components/shared/view-switch"
-import { TextLink } from "@/components/ui/text-link"
-import { PROJECTS, SHOWCASE, THUY_NGA_LINKS, type ShowcaseView } from "@/lib/data"
+import { SHOWCASE, THUY_NGA, THUY_NGA_LINKS, type ShowcaseView } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 // CSS alone shows the checked view, so the switch also works before and without JavaScript.
@@ -16,7 +16,6 @@ const SHOWN_WHEN_CHECKED: Record<ShowcaseView["id"], string> = {
 
 export function Showcase() {
     const { title, intro, views } = SHOWCASE
-    const note = PROJECTS.find(({ slug }) => slug === "thuy-nga-wedding")?.linkNote
 
     return (
         <section aria-labelledby="showcase-heading" className="group container mx-auto px-4 py-20 lg:py-28">
@@ -59,14 +58,8 @@ export function Showcase() {
                 </figure>
             ))}
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <TextLink href={THUY_NGA_LINKS.live}>Open the live site</TextLink>
-                <TextLink href={THUY_NGA_LINKS.caseStudy}>Read the case study</TextLink>
-                {THUY_NGA_LINKS.showcaseRepo && (
-                    <TextLink href={THUY_NGA_LINKS.showcaseRepo}>Showcase repository</TextLink>
-                )}
-            </div>
-            <p className="mt-3 max-w-[44rem] text-sm text-muted-foreground">{note}</p>
+            <LinkRow links={THUY_NGA_LINKS} className="mt-5" />
+            <p className="mt-3 max-w-[44rem] text-sm text-muted-foreground">{THUY_NGA.sourceNote}</p>
         </section>
     )
 }

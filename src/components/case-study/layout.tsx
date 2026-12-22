@@ -1,4 +1,6 @@
 import { Contents, type ContentsEntry } from "@/components/case-study/contents"
+import { Facts } from "@/components/shared/lists"
+import { PageBody, PageHeader } from "@/components/shared/page-header"
 import { Button } from "@/components/ui/button"
 import { TextLink } from "@/components/ui/text-link"
 import { PROFILE } from "@/lib/data"
@@ -13,27 +15,19 @@ type CaseStudyLayoutProps = {
     // The entries of the contents list, in page order.
     sections: ContentsEntry[]
     note: { id: string; title: string; text: string }
-    next: { href: string; title: string; text: string }
+    // The other case study.
+    next: { name: string; caseStudy: string; ownership: string }
     children: React.ReactNode
 }
 
 export function CaseStudyLayout({ title, summary, facts, image, sections, note, next, children }: CaseStudyLayoutProps) {
     return (
         <>
-            <div className="container mx-auto px-4 pb-20 pt-10 lg:pb-28 lg:pt-16">
-                <header>
-                    <h1 className="text-balance text-display">{title}</h1>
-                    <p className="mt-4 max-w-[46rem] text-pretty text-lead text-muted-foreground">{summary}</p>
-                    <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-                        {facts.map(({ label, value }) => (
-                            <div key={label} className="border-t border-border py-4">
-                                <dt className="text-sm text-muted-foreground">{label}</dt>
-                                <dd className="mt-1 text-pretty">{value}</dd>
-                            </div>
-                        ))}
-                    </dl>
+            <PageBody>
+                <PageHeader title={title} intro={summary}>
+                    <Facts facts={facts} className="mt-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4" />
                     {image && <div className="mt-4">{image}</div>}
-                </header>
+                </PageHeader>
 
                 <div className="mt-8 lg:mt-14 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 xl:gap-16">
                     <ContentsDisclosure sections={sections} />
@@ -50,17 +44,17 @@ export function CaseStudyLayout({ title, summary, facts, image, sections, note, 
                         </aside>
                     </article>
                 </div>
-            </div>
+            </PageBody>
 
             <section aria-labelledby="next-heading" className="border-t border-border">
                 <div className="container mx-auto flex flex-col items-start gap-8 px-4 py-14 lg:flex-row lg:items-center lg:justify-between lg:py-16">
                     <div>
                         <h2 id="next-heading" className="text-title">
-                            {next.title}
+                            {next.name}
                         </h2>
-                        <p className="mt-2 max-w-[40rem] text-pretty text-muted-foreground">{next.text}</p>
+                        <p className="mt-2 max-w-[40rem] text-pretty text-muted-foreground">{next.ownership}</p>
                         <p className="mt-3">
-                            <TextLink href={next.href}>Read the case study</TextLink>
+                            <TextLink href={next.caseStudy}>Read the case study</TextLink>
                         </p>
                     </div>
                     <Button asChild size="lg">

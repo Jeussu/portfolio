@@ -2,23 +2,23 @@ import type { Metadata } from "next"
 
 import { LayerExplorer, type Layer } from "@/components/case-study/layer-explorer"
 import { CaseStudyLayout, Prose, Section, SubSection } from "@/components/case-study/layout"
-import { Comparison, PlainList, Rows, StatStrip } from "@/components/case-study/lists"
+import { Comparison, PlainList, Rows, StatStrip } from "@/components/shared/lists"
 import { QueryExample } from "@/components/case-study/query-example"
 import { TextLink } from "@/components/ui/text-link"
-import { H2ALL_JOB, THUY_NGA_LINKS } from "@/lib/data"
+import { H2ALL, H2ALL_JOB, THUY_NGA } from "@/lib/data"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
     title: "H2ALL / FastLink Case Study",
     description:
         "Flagship case study covering enterprise ERP/logistics work in finance-related reporting, reconciliation, hybrid service flows, and backend-oriented .NET problem solving.",
-    path: "/case-studies/h2all-fastlink",
+    path: H2ALL.caseStudy,
 })
 
 const facts = [
     { label: "Role", value: `${H2ALL_JOB.role}, ${H2ALL_JOB.company}` },
     { label: "Period", value: H2ALL_JOB.period },
-    { label: "Stack", value: ".NET / C#, WinForms / WPF, WCF + Web API, SQL Server / MySQL" },
+    { label: "Stack", value: H2ALL.stack },
     { label: "Source code", value: <TextLink href="#nda">Proprietary, see the NDA note</TextLink> },
 ]
 
@@ -46,17 +46,17 @@ const businessAreas = [
 
 const layers: [Layer, Layer, Layer, Layer] = [
     {
-        name: "WinForms / WPF client",
+        name: H2ALL.layers[0],
         role: "The operational screens and the reporting of the platform.",
         work: ["Tracing production logic from the WinForms form down to the database"],
     },
     {
-        name: "WCF + Web API + wrappers",
+        name: H2ALL.layers[1],
         role: "The service and network layer. Requests reach the business logic through a mix of WCF, Web API, and internal wrappers.",
         work: ["Following requests through the service wrappers", "Hybrid flows where wrappers, DTOs, and data validation all matter"],
     },
     {
-        name: "Handler and business logic",
+        name: H2ALL.layers[2],
         role: "Validation, workflow rules, and DTO and request handling, including audit, workflow, and history-aware modules.",
         work: [
             "Import fee, debt handoff, and approval workflows",
@@ -65,7 +65,7 @@ const layers: [Layer, Layer, Layer, Layer] = [
         ],
     },
     {
-        name: "Data layer and database",
+        name: H2ALL.layers[3],
         role: "Reporting queries, reconciliation logic, and SQL-heavy business flows on SQL Server, with MySQL and integration data.",
         work: [
             "Receivables, debt, and revenue reporting",
@@ -149,7 +149,7 @@ const backendRelevance = [
 export default function H2AllCaseStudy() {
     return (
         <CaseStudyLayout
-            title="H2ALL / FastLink"
+            title={H2ALL.name}
             summary="A large, long-lived enterprise ERP that supports logistics operations end to end. I worked on assigned finance, import, reporting, and reconciliation workflows inside it. I did not own the full platform."
             facts={facts}
             sections={sections}
@@ -158,11 +158,7 @@ export default function H2AllCaseStudy() {
                 title: "NDA note",
                 text: "This case study describes system context, architecture direction, assigned work areas, and safe public outcomes without exposing proprietary source code or sensitive business data.",
             }}
-            next={{
-                href: THUY_NGA_LINKS.caseStudy,
-                title: "Thuý Nga Wedding & Event",
-                text: "Full ownership of a smaller system: scope, architecture, security, testing, deployment, and production delivery.",
-            }}
+            next={THUY_NGA}
         >
             <Section id="overview" title="What the system is">
                 <Prose>

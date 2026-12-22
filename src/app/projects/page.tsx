@@ -1,7 +1,13 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
-import { ProjectList } from "@/components/projects/project-list"
+import { Feature } from "@/components/shared/feature"
+import { LinkRow } from "@/components/shared/link-row"
+import { Facts } from "@/components/shared/lists"
+import { PageBody, PageHeader } from "@/components/shared/page-header"
+import { ProjectRows } from "@/components/shared/project-rows"
+import { WebsiteScreen } from "@/components/shared/screen"
+import { TextLink } from "@/components/ui/text-link"
+import { H2ALL, H2ALL_JOB, PROJECTS, THUY_NGA, THUY_NGA_LINKS } from "@/lib/data"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
@@ -13,25 +19,42 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ProjectsPage() {
     return (
-        <div className="container mx-auto px-4 py-14 md:py-16">
-            <div className="mx-auto mb-14 max-w-4xl text-center">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary">
-                    Production Delivery & Public Work
-                </p>
-                <h1 className="text-4xl font-black tracking-tight md:text-5xl">Selected Projects</h1>
-                <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-                    Led by Thuý Nga Wedding & Event, an end-to-end client production delivery, followed by a curated public
-                    project set that supports backend delivery, portfolio engineering, and transition work. The{" "}
-                    <Link
-                        href="/case-studies/h2all-fastlink"
-                        className="font-medium text-primary underline-offset-4 hover:underline"
-                    >
-                        H2ALL / FastLink case study
-                    </Link>{" "}
-                    remains the primary enterprise proof point.
-                </p>
+        <PageBody>
+            <PageHeader
+                title="Projects"
+                intro="Production work comes first, followed by practice projects, this website, and my capstone."
+            />
+
+            <div className="mt-10 lg:mt-14">
+                <Feature title={THUY_NGA.name} visual={<WebsiteScreen />}>
+                    <p className="mt-4 text-pretty">{THUY_NGA.summary}</p>
+                    <p className="mt-3 text-pretty text-sm text-muted-foreground">{THUY_NGA.stack}</p>
+                    <LinkRow links={THUY_NGA_LINKS} about={THUY_NGA.name} className="mt-5" />
+                    <p className="mt-3 text-pretty text-sm text-muted-foreground">{THUY_NGA.sourceNote}</p>
+                </Feature>
+
+                <article className="grid gap-x-12 gap-y-6 border-t border-border py-10 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_24rem]">
+                    <div>
+                        <h2 className="text-title">{H2ALL.name}</h2>
+                        <p className="mt-4 max-w-[42rem] text-pretty">{H2ALL.summary}</p>
+                        <p className="mt-3 text-sm text-muted-foreground">{H2ALL.stack}</p>
+                        <p className="mt-5">
+                            <TextLink href={H2ALL.caseStudy}>
+                                Read the case study<span className="sr-only"> of {H2ALL.name}</span>
+                            </TextLink>
+                        </p>
+                    </div>
+                    <Facts
+                        facts={[
+                            { label: "Employer", value: H2ALL_JOB.company },
+                            { label: "Role", value: H2ALL_JOB.role },
+                            { label: "Period", value: H2ALL_JOB.period },
+                        ]}
+                    />
+                </article>
             </div>
-            <ProjectList />
-        </div>
+
+            <ProjectRows projects={PROJECTS} heading="h2" />
+        </PageBody>
     )
 }

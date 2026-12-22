@@ -1,8 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState } from "react"
 
-import { buildRail, NodeGlow, Rail } from "@/components/shared/rail"
+import { LayerPath } from "@/components/shared/layer-path"
 import { observeReached } from "@/lib/reached"
 
 type LayerDiagramProps = {
@@ -23,33 +23,16 @@ export function LayerDiagram({ layers, stepLayers }: LayerDiagramProps) {
         return observeReached(steps, "50%", (count) => setStep(Math.max(count - 1, 0)))
     }, [])
 
-    const last = layers.length - 1
     const layer = stepLayers[step]
-    const depth = layer === "all" ? last : layer
-    const rail = buildRail({ rows: layers.length, gap: 36, step: 64 })
 
     return (
-        // The steps name their layer in text, so assistive technology does not need the diagram.
-        <div aria-hidden className="hidden lg:block">
-            <div
-                ref={ref}
-                style={{ "--progress": depth / last } as CSSProperties}
-                className="sticky top-[calc(50vh-10.375rem)] transition-[--progress] duration-500 ease-out motion-reduce:transition-none"
-            >
-                <div className="flex flex-col gap-9">
-                    {layers.map((name, index) => (
-                        <div
-                            key={name}
-                            style={{ "--depth": index } as CSSProperties}
-                            className="relative ml-[calc(var(--depth)*4rem)] flex h-14 w-[calc(100%-12rem)] items-center rounded-md border border-border bg-card pl-11 pr-4 font-medium"
-                        >
-                            <NodeGlow index={index} depth={depth} all={layer === "all"} />
-                            <span className="relative">{name}</span>
-                        </div>
-                    ))}
-                </div>
-                <Rail layout={rail} depth={depth} />
-            </div>
+        <div ref={ref} className="hidden lg:block">
+            <LayerPath
+                layers={layers}
+                depth={layer === "all" ? layers.length - 1 : layer}
+                all={layer === "all"}
+                className="sticky top-[calc(50vh-10.375rem)]"
+            />
         </div>
     )
 }

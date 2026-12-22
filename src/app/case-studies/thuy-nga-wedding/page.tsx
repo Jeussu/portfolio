@@ -1,40 +1,33 @@
 import type { Metadata } from "next"
 
 import { CaseStudyLayout, Prose, Section, SubSection } from "@/components/case-study/layout"
-import { Comparison, PlainList, Rows, StatStrip } from "@/components/case-study/lists"
+import { Comparison, PlainList, Rows, StatStrip } from "@/components/shared/lists"
 import { QuoteTrace } from "@/components/case-study/quote-trace"
-import { Track } from "@/components/case-study/track"
-import { Screen, ScreenFrame, WebsiteTransition } from "@/components/shared/screen"
+import { LinkRow } from "@/components/shared/link-row"
+import { Screen, ScreenFrame, WebsiteScreen } from "@/components/shared/screen"
+import { Track } from "@/components/shared/track"
 import { TextLink } from "@/components/ui/text-link"
-import { SHOWCASE, THUY_NGA_LINKS, type ShowcaseView } from "@/lib/data"
+import { H2ALL, SHOWCASE, THUY_NGA, THUY_NGA_LINKS, type ShowcaseView } from "@/lib/data"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
     title: "Thuý Nga Wedding & Event Case Study",
     description:
         "End-to-end client production delivery: an ASP.NET Core 10 and Next.js 16 platform with CMS, CRM, appointments, quotations with PDF, payment tracking, two-factor authentication, and CI-tested delivery to go-live.",
-    path: "/case-studies/thuy-nga-wedding",
+    path: THUY_NGA.caseStudy,
 })
-
-const { live, showcaseRepo } = THUY_NGA_LINKS
 
 const facts = [
     { label: "Role", value: "Sole engineer, from requirements and architecture to deployment and go-live" },
     { label: "Go-live", value: "22 October 2026, after milestones M0–M11 in September and October 2026" },
-    { label: "Stack", value: "ASP.NET Core 10, EF Core 10, SQL Server, Next.js 16, React 19, TypeScript" },
+    { label: "Stack", value: THUY_NGA.stack },
     {
         label: "Links",
         value: (
             <>
-                <span className="flex flex-wrap gap-x-5 gap-y-1">
-                    <TextLink href={live}>Live site</TextLink>
-                    {showcaseRepo && <TextLink href={showcaseRepo}>Showcase repository</TextLink>}
-                </span>
-                <span className="mt-1.5 block text-sm text-muted-foreground">
-                    {showcaseRepo
-                        ? "The production source code is private. The repository is a documentation-only case study."
-                        : "The production source code is private. A public showcase repository is in preparation."}
-                </span>
+                {/* Without the link to this page itself. */}
+                <LinkRow links={THUY_NGA_LINKS.slice(1)} className="gap-y-1" />
+                <p className="mt-1.5 text-sm text-muted-foreground">{THUY_NGA.sourceNote}</p>
             </>
         ),
     },
@@ -279,27 +272,17 @@ const getView = (id: ShowcaseView["id"]) => {
 export default function ThuyNgaCaseStudy() {
     return (
         <CaseStudyLayout
-            title="Thuý Nga Wedding & Event"
+            title={THUY_NGA.name}
             summary="A production platform for a wedding and event decoration business in Hanoi: a public Vietnamese website plus an internal CMS and CRM that follows each deal from first enquiry to a completed event."
             facts={facts}
-            image={
-                <WebsiteTransition>
-                    <ScreenFrame>
-                        <Screen id="website" alt={getView("website").alt} />
-                    </ScreenFrame>
-                </WebsiteTransition>
-            }
+            image={<WebsiteScreen />}
             sections={sections}
             note={{
                 id: "confidentiality",
                 title: "Confidentiality",
                 text: "The production source code is private. This case study describes product scope, architecture, and engineering practice without exposing source code, client data, credentials, or infrastructure details. The business name, brand, and website belong to the client.",
             }}
-            next={{
-                href: "/case-studies/h2all-fastlink",
-                title: "H2ALL / FastLink",
-                text: "Assigned work inside a large enterprise platform: reporting, reconciliation, and tracing from WinForms to SQL.",
-            }}
+            next={H2ALL}
         >
             <Section id="overview" title="The outcome">
                 <Prose>
@@ -309,8 +292,8 @@ export default function ThuyNgaCaseStudy() {
                         repository and ended in a public production release.
                     </p>
                     <p>
-                        <TextLink href="/case-studies/h2all-fastlink" className="pointer-coarse:min-h-0">
-                            H2ALL / FastLink
+                        <TextLink href={H2ALL.caseStudy} className="pointer-coarse:min-h-0">
+                            {H2ALL.name}
                         </TextLink>{" "}
                         shows assigned work inside a large enterprise platform. Thuý Nga shows full ownership of a smaller system.
                     </p>

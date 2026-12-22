@@ -1,6 +1,7 @@
 /// <reference types="react/canary" />
 import { ViewTransition } from "react"
 
+import { SHOWCASE } from "@/lib/data"
 import { staticImageProps } from "@/lib/image"
 import { cn } from "@/lib/utils"
 
@@ -62,6 +63,17 @@ export function ScreenFrame({ className, children }: { className?: string; child
  * place to the other when a visitor follows a link between them. ViewTransition comes with the React version inside
  * Next.js; the types are still in the canary file.
  */
+export function WebsiteScreen({ sizes }: { sizes?: string }) {
+    const website = SHOWCASE.views.find(({ id }) => id === "website")
+    return (
+        <WebsiteTransition>
+            <ScreenFrame>
+                <Screen id="website" alt={website?.alt ?? ""} sizes={sizes} />
+            </ScreenFrame>
+        </WebsiteTransition>
+    )
+}
+
 export function WebsiteTransition({ children }: { children: React.ReactNode }) {
     return (
         <ViewTransition name="thuy-nga-website" share="morph" default="none">
