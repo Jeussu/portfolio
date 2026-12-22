@@ -15,28 +15,30 @@ export function ReportTrace() {
             </div>
 
             <div className="mt-10 lg:mt-6 lg:grid lg:grid-cols-2 lg:gap-16">
-                <ol>
-                    {steps.map((step, index) => (
-                        <li
-                            key={step.title}
-                            data-step
-                            className="border-t border-border py-7 lg:flex lg:min-h-72 lg:flex-col lg:justify-center lg:border-0 lg:py-0"
-                        >
-                            {/* Wide screens show the layer in the diagram instead. */}
-                            <p className="text-sm font-medium text-primary lg:sr-only">
-                                {step.layer === "all" ? "The whole path" : layers[step.layer]}
-                            </p>
-                            <h3 className="mt-1 text-heading lg:mt-0">{step.title}</h3>
-                            <p className="mt-2 max-w-[34rem] text-pretty text-muted-foreground lg:text-lead">{step.text}</p>
-                        </li>
-                    ))}
-                </ol>
+                <div>
+                    <ol>
+                        {steps.map((step) => (
+                            <li
+                                key={step.title}
+                                data-step
+                                // The height is how far one scrolls while the step is current. Nothing follows the last one.
+                                className="border-t border-border py-7 lg:flex lg:min-h-56 lg:flex-col lg:justify-center lg:border-0 lg:py-0 lg:last:min-h-0 lg:last:pt-14"
+                            >
+                                {/* Wide screens show the layer in the diagram instead. */}
+                                <p className="text-sm font-medium text-primary lg:sr-only">
+                                    {step.layer === "all" ? "The whole path" : layers[step.layer]}
+                                </p>
+                                <h3 className="mt-1 text-heading lg:mt-0">{step.title}</h3>
+                                <p className="mt-2 max-w-[34rem] text-pretty text-muted-foreground lg:text-lead">{step.text}</p>
+                            </li>
+                        ))}
+                    </ol>
+                    <p className="mt-6">
+                        <TextLink href={caseStudy}>Read the H2ALL / FastLink case study</TextLink>
+                    </p>
+                </div>
                 <LayerDiagram layers={layers} stepLayers={steps.map(({ layer }) => layer)} />
             </div>
-
-            <p className="mt-6">
-                <TextLink href={caseStudy}>Read the H2ALL / FastLink case study</TextLink>
-            </p>
         </section>
     )
 }
