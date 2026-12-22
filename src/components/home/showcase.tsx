@@ -31,7 +31,7 @@ export function Showcase() {
                     legend="Screens"
                     name="showcase-view"
                     options={views}
-                    className="flex-wrap gap-x-5 max-sm:border-b-0 sm:gap-x-7"
+                    className="flex-wrap justify-between gap-x-2 max-sm:border-b-0 sm:justify-start sm:gap-x-7"
                 />
             </div>
 
