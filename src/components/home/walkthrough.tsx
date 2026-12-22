@@ -39,7 +39,7 @@ export function Walkthrough({ children }: { children: React.ReactNode }) {
                 controls
                 muted
                 playsInline
-                aria-label="Walkthrough of the public website: scrolling through the home page and opening a project"
+                aria-label="Walkthrough of the public website: scrolling through the home page and opening a wedding service"
                 className="h-full w-full object-contain -outline-offset-2"
             />
         )
@@ -52,7 +52,7 @@ export function Walkthrough({ children }: { children: React.ReactNode }) {
                 <svg aria-hidden viewBox="0 0 12 14" className="h-3.5 w-3 fill-current">
                     <path d="M0 0v14l12-7z" />
                 </svg>
-                Play the 11-second walkthrough
+                Play the 10-second walkthrough
             </Button>
         </>
     )
