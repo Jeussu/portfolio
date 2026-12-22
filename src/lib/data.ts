@@ -3,6 +3,8 @@ export const PROFILE = {
     title: "Fullstack .NET Developer (Backend-focused)",
     stack: "ASP.NET Core, SQL Server, WinForms/DevExpress, ReactJS",
     headline: "Fullstack .NET Developer (Backend-focused) | ASP.NET Core, SQL Server, WinForms/DevExpress, ReactJS",
+    tagline:
+        "4+ years building ERP and logistics systems in .NET, from SQL tuning and reconciliation to a full-stack platform running in production.",
     supporting:
         "Backend-focused full-stack .NET developer with 4+ years of .NET experience, mainly building ERP and logistics systems across finance, reporting, reconciliation, and workflow-heavy operations, from ASP.NET Core services to WinForms/DevExpress client-server applications.",
     location: "Hanoi, Vietnam",
@@ -101,6 +103,41 @@ export const THUY_NGA_LINKS = {
     showcaseRepo: "https://github.com/Jeussu/thuynga-wedding-showcase" as string | null,
     caseStudy: "/case-studies/thuy-nga-wedding",
 }
+
+export type TraceNode = { title: string; description: string }
+
+export type TraceSystem = {
+    id: string
+    name: string
+    caseStudy: string
+    // The path a request takes, from the client down to the database.
+    nodes: [TraceNode, TraceNode, TraceNode, TraceNode]
+}
+
+export const TRACE_SYSTEMS: [TraceSystem, TraceSystem] = [
+    {
+        id: "h2all-fastlink",
+        name: "H2ALL / FastLink",
+        caseStudy: "/case-studies/h2all-fastlink",
+        nodes: [
+            { title: "WinForms / WPF client", description: "Operational screens and reporting" },
+            { title: "WCF + Web API", description: "Service wrappers and endpoints" },
+            { title: "Handler → BL → DL", description: "Validation, business rules, data access" },
+            { title: "SQL Server / MySQL", description: "Reporting queries and reconciliation" },
+        ],
+    },
+    {
+        id: "thuy-nga-wedding",
+        name: "Thuý Nga Wedding & Event",
+        caseStudy: THUY_NGA_LINKS.caseStudy,
+        nodes: [
+            { title: "Next.js 16", description: "Public website and admin UI" },
+            { title: "ASP.NET Core 10 API", description: "Authentication, antiforgery, rate limiting" },
+            { title: "Core", description: "Business rules and server-side money" },
+            { title: "SQL Server", description: "EF Core 10, append-only payments" },
+        ],
+    },
+]
 
 const SOMEE_NOTE = "Free hosting, HTTP only — may take ~10 s to load."
 
