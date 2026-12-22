@@ -1,14 +1,18 @@
 "use client"
 
-import Link from "next/link"
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
 
+import { buildRail, movePulse, NodeGlow, Rail } from "@/components/home/rail"
+import { ViewSwitch } from "@/components/home/view-switch"
 import { Button } from "@/components/ui/button"
+import { TextLink } from "@/components/ui/text-link"
 import { TRACE_SYSTEMS } from "@/lib/data"
 import { tween } from "@/lib/tween"
 import { cn } from "@/lib/utils"
 
 const LAST = 3
+const VERTICAL = buildRail({ rows: 4, gap: 20 })
+const STEPPED = buildRail({ rows: 4, gap: 36, step: 64 })
 
 // One round trip in node units: down to the database and back, with a short stop at every node.
 const STOPS = [0, 1, 2, 3, 2, 1, 0]
@@ -31,7 +35,8 @@ const IDLE: Trace = { mode: "idle", depth: -1 }
 
 export function RequestTrace() {
     const [systemId, setSystemId] = useState(TRACE_SYSTEMS[0].id)
-    const [selected, setSelected] = useState(0)
+    // The node the visitor pointed at. Until there is one, the description follows the request.
+    const [chosen, setChosen] = useState<number | null>(null)
     const [trace, setTrace] = useState(IDLE)
     const [announcement, setAnnouncement] = useState("")
 
@@ -40,6 +45,7 @@ export function RequestTrace() {
     const hasPlayedRef = useRef(false)
 
     const system = TRACE_SYSTEMS.find(({ id }) => id === systemId) ?? TRACE_SYSTEMS[0]
+    const selected = chosen ?? (trace.mode === "travelling" ? trace.depth : 0)
 
     const stop = useCallback(() => {
         stopRef.current?.()
@@ -53,28 +59,30 @@ export function RequestTrace() {
 
             stop()
             hasPlayedRef.current = true
+            setChosen(null)
 
             const finish = () => {
                 stopRef.current = null
                 setTrace(IDLE)
+                setChosen(null)
                 onDone?.()
             }
 
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                stage.style.setProperty("--progress", "1")
+                movePulse(stage, 1)
                 setTrace({ mode: "static", depth: LAST })
                 const timer = setTimeout(finish, REDUCED_MOTION_HOLD_MS)
                 stopRef.current = () => clearTimeout(timer)
                 return
             }
 
-            stage.style.setProperty("--progress", "0")
+            movePulse(stage, 0)
             setTrace({ mode: "travelling", depth: 0 })
             stopRef.current = tween(
                 ROUND_TRIP_MS,
                 (progress) => {
                     const position = positionAt(progress * ROUND_TRIP_MS)
-                    stage.style.setProperty("--progress", String(position / LAST))
+                    movePulse(stage, position / LAST)
                     const depth = Math.floor(position + REACH)
                     setTrace((current) => (current.depth === depth ? current : { mode: "travelling", depth }))
                 },
@@ -110,7 +118,7 @@ export function RequestTrace() {
         hasPlayedRef.current = true
         setTrace(IDLE)
         setAnnouncement("")
-        setSelected(0)
+        setChosen(null)
         setSystemId(id)
     }
 
@@ -126,26 +134,14 @@ export function RequestTrace() {
                 Request path through a system I built
             </h2>
 
-            <fieldset>
-                <legend className="text-sm text-muted-foreground">Follow a request through</legend>
-                <div className="flex gap-5 border-b border-border sm:gap-7">
-                    {TRACE_SYSTEMS.map(({ id, name }) => (
-                        <label key={id} className="cursor-pointer">
-                            <input
-                                type="radio"
-                                name="trace-system"
-                                value={id}
-                                checked={id === systemId}
-                                onChange={() => switchSystem(id)}
-                                className="peer sr-only"
-                            />
-                            <span className="relative flex h-11 items-center rounded-sm text-sm font-medium text-muted-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-primary after:opacity-0 hover:text-foreground active:text-foreground/70 peer-checked:text-foreground peer-checked:after:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring">
-                                {name}
-                            </span>
-                        </label>
-                    ))}
-                </div>
-            </fieldset>
+            <ViewSwitch
+                legend="Follow a request through"
+                name="trace-system"
+                options={TRACE_SYSTEMS}
+                value={systemId}
+                onChange={switchSystem}
+                className="gap-5 sm:gap-7"
+            />
 
             <div ref={stageRef} className="relative mt-5 flex flex-col gap-4 lg:mt-7 lg:block">
                 <Button
@@ -170,21 +166,15 @@ export function RequestTrace() {
                                 <button
                                     type="button"
                                     aria-describedby={`trace-node-${index}`}
-                                    onPointerEnter={() => setSelected(index)}
-                                    onFocus={() => setSelected(index)}
-                                    onClick={() => setSelected(index)}
+                                    onPointerEnter={() => setChosen(index)}
+                                    onFocus={() => setChosen(index)}
+                                    onClick={() => setChosen(index)}
                                     className={cn(
                                         "relative flex h-14 w-full items-center rounded-md border pl-11 pr-4 text-left font-medium active:border-foreground",
                                         selected === index ? "border-input bg-muted" : "border-border bg-card"
                                     )}
                                 >
-                                    <span
-                                        aria-hidden
-                                        className={cn(
-                                            "absolute -inset-px rounded-md border border-primary bg-primary/10 transition-opacity duration-200",
-                                            nodeGlow(trace, index)
-                                        )}
-                                    />
+                                    <NodeGlow index={index} depth={trace.depth} all={trace.mode === "static"} />
                                     <span className="relative">{node.title}</span>
                                 </button>
                                 <span id={`trace-node-${index}`} hidden>
@@ -193,8 +183,8 @@ export function RequestTrace() {
                             </li>
                         ))}
                     </ol>
-                    <Rail trace={trace} layout={VERTICAL} className="lg:hidden" />
-                    <Rail trace={trace} layout={STEPPED} className="hidden lg:block" />
+                    <Rail layout={VERTICAL} depth={trace.depth} pulse={trace.mode === "travelling"} className="lg:hidden" />
+                    <Rail layout={STEPPED} depth={trace.depth} pulse={trace.mode === "travelling"} className="hidden lg:block" />
                 </div>
             </div>
 
@@ -205,98 +195,13 @@ export function RequestTrace() {
             </div>
 
             <p className="mt-3 min-h-12 sm:min-h-6">
-                <Link
-                    href={system.caseStudy}
-                    className="inline-flex items-center underline decoration-input underline-offset-4 transition-colors hover:decoration-primary active:text-foreground/70 pointer-coarse:min-h-11"
-                >
-                    Read the {system.name} case study
-                </Link>
+                <TextLink href={system.caseStudy}>Read the {system.name} case study</TextLink>
             </p>
 
             <p role="status" className="sr-only">
                 {announcement}
             </p>
         </section>
-    )
-}
-
-function nodeGlow({ mode, depth }: Trace, index: number) {
-    if (index > depth) return "opacity-0"
-    return mode === "static" || index === depth ? "opacity-100" : "opacity-50"
-}
-
-/*
- * The rail joins the dots of all four nodes with a single SVG path, so one number (--progress, 0 to 1)
- * places the pulse. Its geometry mirrors the node sizes above: 56 px rows, a dot 24 px from the left edge,
- * and either a 20 px gap (vertical) or a 36 px gap with a 64 px step to the right (stepped).
- */
-type RailLayout = { width: number; height: number; path: string; dots: { x: number; y: number }[] }
-
-const ROW = 56
-const DOT_X = 24
-const VERTICAL = buildRail({ gap: 20, step: 0 })
-const STEPPED = buildRail({ gap: 36, step: 64 })
-
-function buildRail({ gap, step }: { gap: number; step: number }): RailLayout {
-    const dots = [0, 1, 2, 3].map((i) => ({ x: DOT_X + i * step, y: ROW / 2 + i * (ROW + gap) }))
-    const radius = step ? 10 : 0
-    const path = dots
-        .map(({ x, y }, i) => {
-            if (i === 0) return `M${x} ${y}`
-            if (!step) return `V${y}`
-            const previousX = dots[i - 1].x
-            return `V${y - radius}Q${previousX} ${y} ${previousX + radius} ${y}H${x}`
-        })
-        .join("")
-    return { width: DOT_X * 2 + LAST * step, height: ROW * 4 + gap * 3, path, dots }
-}
-
-function Rail({ trace, layout, className }: { trace: Trace; layout: RailLayout; className?: string }) {
-    const { width, height, path, dots } = layout
-    const active = trace.mode !== "idle"
-
-    return (
-        <svg
-            aria-hidden
-            viewBox={`0 0 ${width} ${height}`}
-            // Sized in rem like the nodes, so the two stay aligned when the visitor changes the base font size.
-            style={{ width: `${width / 16}rem`, height: `${height / 16}rem` }}
-            className={cn("pointer-events-none absolute left-0 top-0", className)}
-            fill="none"
-        >
-            <path d={path} className="stroke-input" strokeWidth={1.5} />
-            {/* Open connection: follows the request down and retracts with the response. */}
-            <path
-                d={path}
-                pathLength={1}
-                strokeWidth={1.5}
-                className={cn("stroke-primary", active ? "opacity-100" : "opacity-0")}
-                style={{ strokeDasharray: "calc(var(--progress, 0) * 1px) 2px" }}
-            />
-            {dots.map(({ x, y }, index) => (
-                <g key={index}>
-                    <circle cx={x} cy={y} r={4.5} strokeWidth={1.5} className="fill-card stroke-input" />
-                    <circle
-                        cx={x}
-                        cy={y}
-                        r={5.25}
-                        className={cn(
-                            "fill-primary transition-opacity duration-200",
-                            index <= trace.depth ? "opacity-100" : "opacity-0"
-                        )}
-                    />
-                </g>
-            ))}
-            {/* The travelling request. */}
-            <path
-                d={path}
-                pathLength={1}
-                strokeWidth={5}
-                strokeLinecap="round"
-                className={cn("stroke-primary", trace.mode === "travelling" ? "opacity-100" : "opacity-0")}
-                style={{ strokeDasharray: "0.04px 2px", strokeDashoffset: "calc(0.02px - var(--progress, 0) * 1px)" }}
-            />
-        </svg>
     )
 }
 
