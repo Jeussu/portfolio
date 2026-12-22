@@ -15,7 +15,7 @@ Case-study-led portfolio for Do The Vinh, a Fullstack .NET Developer (Backend-fo
 
 ## Tech Stack
 
-- Next.js 16.4.6 with the App Router
+- Next.js 16.5.3 with the App Router
 - React 19.2.3
 - TypeScript 5.9.3
 - Tailwind CSS 4
