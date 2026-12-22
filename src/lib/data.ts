@@ -143,10 +143,8 @@ export const WORK = [
 export type WorkId = (typeof WORK)[number]["id"]
 
 /*
- * Where each skill was used. Every entry is backed by PROJECTS, EXPERIENCE, PROFILE.summary or one of the two case study
- * pages, with two additions. Vinh confirmed C# for FPT Software, NZWalks and Mini H2ALL and Swagger for NZWalks. LINQ, DI,
- * middleware and logging for Thuý Nga were read in its private source code (ThuyNgaWedding.Api). Skills without evidence
- * stay out of this list and are shown without a link to any work.
+ * Where each skill was used. Add an entry only when the work really used the skill. A skill without an entry is still
+ * shown, but without a link to any work.
  */
 export const SKILL_USE: Partial<Record<Skill, readonly WorkId[]>> = {
     "C#": ["h2all", "thuy-nga", "fpt", "nzwalks", "bulkybook", "mini-h2all"],

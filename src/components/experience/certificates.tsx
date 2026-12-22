@@ -26,7 +26,7 @@ export function Certificates() {
                                         {title}
                                     </span>
                                     <span className="mt-1 block text-sm text-muted-foreground">
-                                        {issuer}, <span className="whitespace-nowrap font-mono">{date}</span>
+                                        {issuer}, <span className="whitespace-nowrap">{date}</span>
                                     </span>
                                     <span className="mt-2 block text-pretty text-sm text-muted-foreground">{description}</span>
                                 </span>
