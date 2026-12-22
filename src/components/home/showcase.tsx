@@ -39,7 +39,8 @@ export function Showcase() {
                 <figure key={view.id} className={cn("mt-5 hidden", SHOWN_WHEN_CHECKED[view.id])}>
                     {view.id === "website" ? (
                         <WebsiteTransition>
-                            <ScreenFrame>
+                            {/* The clip is 16:10 on every screen; the screenshot is upright on phones. */}
+                            <ScreenFrame className="has-[video]:aspect-[8/5]">
                                 <Walkthrough>
                                     <Screen id={view.id} alt={view.alt} />
                                 </Walkthrough>
