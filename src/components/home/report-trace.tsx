@@ -19,7 +19,7 @@ export function ReportTrace() {
                     {steps.map((step, index) => (
                         <li
                             key={step.title}
-                            data-step={index}
+                            data-step
                             className="border-t border-border py-7 lg:flex lg:min-h-72 lg:flex-col lg:justify-center lg:border-0 lg:py-0"
                         >
                             {/* Wide screens show the layer in the diagram instead. */}

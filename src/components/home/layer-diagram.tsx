@@ -10,24 +10,27 @@ type LayerDiagramProps = {
     stepLayers: (number | "all")[]
 }
 
-// Stays in view next to the steps and lights the layer of the step that is at the middle of the screen.
+// Stays in view next to the steps and lights the layer of the last step that reached the middle of the screen.
 export function LayerDiagram({ layers, stepLayers }: LayerDiagramProps) {
     const ref = useRef<HTMLDivElement>(null)
     const [step, setStep] = useState(0)
 
     useEffect(() => {
-        const steps = ref.current?.closest("section")?.querySelectorAll<HTMLElement>("[data-step]")
+        const steps = ref.current?.closest("section")?.querySelectorAll("[data-step]")
         if (!steps) return
 
-        // The observed area is a single line across the middle of the screen, so one step at most is on it.
+        // The observed area is everything above the middle of the screen, however far up. The steps in it are the ones
+        // that were reached, also after a jump to another part of the page.
+        const reached = new Set<Element>()
         const observer = new IntersectionObserver(
             (entries) => {
-                // During fast scrolling one call can report several steps, oldest first.
                 for (const { isIntersecting, target } of entries) {
-                    if (isIntersecting) setStep(Number((target as HTMLElement).dataset.step))
+                    if (isIntersecting) reached.add(target)
+                    else reached.delete(target)
                 }
+                setStep(Math.max(reached.size - 1, 0))
             },
-            { rootMargin: "-50% 0px" }
+            { rootMargin: "1000000px 0px -50%" }
         )
         steps.forEach((element) => observer.observe(element))
         return () => observer.disconnect()
