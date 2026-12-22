@@ -143,6 +143,47 @@ export const TRACE_SYSTEMS: [TraceSystem, TraceSystem] = [
     },
 ]
 
+export type ReportStep = {
+    title: string
+    text: string
+    // Index of the layer the step happens in, or "all" for the whole path.
+    layer: number | "all"
+}
+
+export const REPORT_TRACE: { title: string; intro: string; layers: string[]; steps: ReportStep[]; caseStudy: string } = {
+    title: "Tracing an import debt report from screen to SQL",
+    intro: "H2ALL / FastLink is a large, long-lived logistics ERP. This was assigned work inside it, not ownership of the whole platform.",
+    layers: ["WinForms client", "Wrappers, WCF / Web API", "Handler and BL", "DL and SQL"],
+    steps: [
+        {
+            title: "The report",
+            text: "A detailed import debt report in a legacy reporting flow. The beginning balances have to be right, because finance works with the result.",
+            layer: 0,
+        },
+        {
+            title: "The service path",
+            text: "I followed the request from the form, through the service wrappers, to the code that answers it.",
+            layer: 1,
+        },
+        {
+            title: "The business rules",
+            text: "In the handler and the business logic (BL), I refined how beginning balances are handled, so that prior balances are carried into the report correctly.",
+            layer: 2,
+        },
+        {
+            title: "The data",
+            text: "In the data layer (DL) and SQL, I identified the correct business key between legacy debt balances and shipment data. Incomplete keys are filtered out, which reduces incorrect matches.",
+            layer: 3,
+        },
+        {
+            title: "The result",
+            text: "Figures are more consistent across data sources, and the reporting logic is easier to validate and maintain.",
+            layer: "all",
+        },
+    ],
+    caseStudy: "/case-studies/h2all-fastlink",
+}
+
 const SOMEE_NOTE = "Free hosting, HTTP only — may take ~10 s to load."
 
 export const PROJECTS = [

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import { Hero } from "@/components/home/hero"
 import { ImpactMetrics } from "@/components/home/impact-metrics"
-import { FeaturedCaseStudy } from "@/components/home/featured-case-study"
+import { ReportTrace } from "@/components/home/report-trace"
 import { Skills } from "@/components/home/skills"
 import { FeaturedProjects } from "@/components/home/featured-projects"
 import { pageMetadata } from "@/lib/metadata"
@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <Hero />
       <ImpactMetrics />
-      <FeaturedCaseStudy />
+      <ReportTrace />
       <Skills />
       <FeaturedProjects />
     </>

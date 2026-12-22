@@ -63,6 +63,13 @@
   --text-lead--line-height: 1.6;
 }
 
+/* Where a request is on its rail, 0 to 1. Registered as a number so that CSS can transition it. */
+@property --progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 :root {
   --background: 210 14% 98%;
   --foreground: 210 12% 9%;
