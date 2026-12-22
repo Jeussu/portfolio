@@ -76,7 +76,7 @@ export default function RootLayout({
             <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
                 <a
                     href="#main"
-                    className="sr-only rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:px-4 focus:py-3"
+                    className="sr-only rounded-md bg-action px-4 py-3 text-sm font-medium text-action-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:px-4 focus:py-3"
                 >
                     Skip to content
                 </a>

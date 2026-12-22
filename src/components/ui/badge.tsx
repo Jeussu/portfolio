@@ -11,7 +11,7 @@ export function Badge({ className, variant = "default", ...props }: BadgeProps) 
             className={cn(
                 "inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-medium",
                 {
-                    "border-transparent bg-primary text-primary-foreground": variant === "default",
+                    "border-transparent bg-action text-action-foreground": variant === "default",
                     "border-transparent bg-secondary text-secondary-foreground": variant === "secondary",
                     "border-border text-foreground": variant === "outline",
                 },

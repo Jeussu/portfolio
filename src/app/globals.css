@@ -16,6 +16,10 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
 
+  /* Filled buttons and badges. Text, lines and focus rings use primary, which is darker in the light theme. */
+  --color-action: hsl(var(--action));
+  --color-action-foreground: hsl(var(--action-foreground));
+
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
 
@@ -71,6 +75,10 @@
 
   --primary: 36 100% 27%;
   --primary-foreground: 0 0% 100%;
+
+  /* The same in both themes, so .dark does not repeat them. */
+  --action: 39 87% 60%;
+  --action-foreground: 40 90% 7%;
 
   --secondary: 210 12% 94%;
   --secondary-foreground: 210 12% 9%;
