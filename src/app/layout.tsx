@@ -85,12 +85,7 @@ export default function RootLayout({
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
                 />
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="dark"
-                    enableSystem={false}
-                    disableTransitionOnChange
-                >
+                <ThemeProvider>
                     <Navbar />
                     <main id="main" tabIndex={-1} className="flex flex-1 scroll-mt-14 flex-col outline-none">
                         {children}

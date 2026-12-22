@@ -70,7 +70,10 @@
   initial-value: 0;
 }
 
+/* Changing --background? theme-color in ThemeProvider.tsx and the images in social-image.tsx repeat it. */
 :root {
+  color-scheme: light;
+
   --background: 210 14% 98%;
   --foreground: 210 12% 9%;
 
@@ -107,6 +110,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --background: 210 8% 5%;
   --foreground: 210 8% 93%;
 

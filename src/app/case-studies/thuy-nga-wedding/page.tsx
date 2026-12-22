@@ -15,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
     description:
         "End-to-end client production delivery: an ASP.NET Core 10 and Next.js 16 platform with CMS, CRM, appointments, quotations with PDF, payment tracking, two-factor authentication, and CI-tested delivery to go-live.",
     path: THUY_NGA.caseStudy,
+    ownImage: true,
 })
 
 const facts = [

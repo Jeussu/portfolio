@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
     description:
         "Flagship case study covering enterprise ERP/logistics work in finance-related reporting, reconciliation, hybrid service flows, and backend-oriented .NET problem solving.",
     path: H2ALL.caseStudy,
+    ownImage: true,
 })
 
 const facts = [
