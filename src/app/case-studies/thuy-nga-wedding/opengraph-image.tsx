@@ -17,7 +17,6 @@ export default async function OpengraphImage() {
         title: THUY_NGA.name,
         text: caseStudyBy,
         children: (
-            // eslint-disable-next-line @next/next/no-img-element
             <img
                 src={`data:image/jpeg;base64,${screenshot.toString("base64")}`}
                 alt=""

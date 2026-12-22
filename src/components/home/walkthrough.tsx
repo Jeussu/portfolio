@@ -15,6 +15,10 @@ export function Walkthrough({ children }: { children: React.ReactNode }) {
         if (!open || !video) return
 
         video.focus({ preventScroll: true })
+        // On phones the frame has just become lower. If its top was above the screen, the clip would be there too.
+        if (!window.matchMedia("(min-width: 48rem)").matches) {
+            video.scrollIntoView({ block: "nearest", behavior: "instant" })
+        }
         // Rejected when the browser blocks playback; the native controls are there in any case.
         video.play().catch(() => {})
 
@@ -40,7 +44,7 @@ export function Walkthrough({ children }: { children: React.ReactNode }) {
                 muted
                 playsInline
                 aria-label="Walkthrough of the public website: scrolling through the home page and opening a wedding service"
-                className="h-full w-full object-contain -outline-offset-2"
+                className="h-full w-full scroll-mt-15 object-contain -outline-offset-2"
             />
         )
     }

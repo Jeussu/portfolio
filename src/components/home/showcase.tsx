@@ -31,7 +31,7 @@ export function Showcase() {
                     legend="Screens"
                     name="showcase-view"
                     options={views}
-                    className="flex-wrap gap-x-5 max-sm:border-b-0 sm:gap-x-7"
+                    className="flex-wrap justify-between gap-x-2 max-sm:border-b-0 sm:justify-start sm:gap-x-7"
                 />
             </div>
 
@@ -39,7 +39,8 @@ export function Showcase() {
                 <figure key={view.id} className={cn("mt-5 hidden", SHOWN_WHEN_CHECKED[view.id])}>
                     {view.id === "website" ? (
                         <WebsiteTransition>
-                            <ScreenFrame>
+                            {/* The clip is 16:10 on every screen; the screenshot is upright on phones. */}
+                            <ScreenFrame className="has-[video]:aspect-[8/5]">
                                 <Walkthrough>
                                     <Screen id={view.id} alt={view.alt} />
                                 </Walkthrough>

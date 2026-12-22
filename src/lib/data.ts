@@ -278,7 +278,7 @@ export const SHOWCASE: { title: string; intro: string; views: ShowcaseView[] } =
     views: [
         {
             id: "website",
-            name: "Public website",
+            name: "Website",
             caption: "Server-rendered pages that the business maintains through its own CMS.",
             alt: "Home page of the Thuý Nga website: the business name over a close-up photo of white and red flowers.",
             demoData: false,
