@@ -5,7 +5,7 @@ import { CaseStudyLayout, Prose, Section, SubSection } from "@/components/case-s
 import { Comparison, PlainList, Rows, StatStrip } from "@/components/case-study/lists"
 import { QueryExample } from "@/components/case-study/query-example"
 import { TextLink } from "@/components/ui/text-link"
-import { THUY_NGA_LINKS } from "@/lib/data"
+import { H2ALL_JOB, THUY_NGA_LINKS } from "@/lib/data"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
@@ -16,8 +16,8 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const facts = [
-    { label: "Role", value: ".NET Developer (ERP/Logistics), HNC International JSC" },
-    { label: "Period", value: "02/2023 - Present" },
+    { label: "Role", value: `${H2ALL_JOB.role}, ${H2ALL_JOB.company}` },
+    { label: "Period", value: H2ALL_JOB.period },
     { label: "Stack", value: ".NET / C#, WinForms / WPF, WCF + Web API, SQL Server / MySQL" },
     { label: "Source code", value: <TextLink href="#nda">Proprietary, see the NDA note</TextLink> },
 ]
@@ -243,8 +243,8 @@ export default function H2AllCaseStudy() {
                     <h3 className="text-heading">A query change, by example</h3>
                     <Prose>
                         <p>
-                            This example shows the kind of change I made: replace a query per row with one set-based query,
-                            and write the filter so that an index can answer it.
+                            This example shows the techniques behind that work: pushing filtering and aggregation into SQL,
+                            and indexing for the query.
                         </p>
                     </Prose>
                     <QueryExample />

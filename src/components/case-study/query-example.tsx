@@ -73,7 +73,9 @@ export function QueryExample() {
                     </figure>
                 </div>
             ))}
-            <ul className="mt-5 max-w-[42rem] list-disc space-y-2 pl-5 text-pretty marker:text-muted-foreground">
+            {/* The notes compare the two versions, so they stay visible with either of them. */}
+            <h4 className="mt-6 font-medium">What changed</h4>
+            <ul className="mt-2 max-w-[42rem] list-disc space-y-2 pl-5 text-pretty marker:text-muted-foreground">
                 {NOTES.map((note) => (
                     <li key={note[0].text}>
                         {note.map(({ text, code }) => (

@@ -414,6 +414,21 @@ export const HOME_PROJECTS = [
     },
 ]
 
+// The entry in EXPERIENCE that the H2ALL / FastLink work belongs to.
+export const H2ALL_JOB = {
+    company: "HNC International JSC",
+    role: ".NET Developer (ERP/Logistics)",
+    period: "02/2023 - Present",
+    tech: "WinForms .NET 4.8 (ClickOnce), DevExpress, .NET 8 services, REST + WCF/SOAP gateways, SQL Server/MySQL",
+    achievements: [
+        "Delivered production changes across finance/import workflows, debt reporting, reconciliation, and operations reporting, owning changes from UI to DB.",
+        "Built and maintained .NET 8 services with a multi-tier structure (Handlers/MessageTier/BL/DL/DTO) and integrated desktop workflows through REST and WCF/SOAP gateways.",
+        "Optimized heavy reporting flows through batching, indexing, stored-procedure refactoring, and execution-plan analysis, improving runtime by about 40% and reducing DB query cost by about 30%.",
+        "Handled large search result sets (30k+ rows per search) by chunking queries, pushing filtering and aggregation to SQL, and optimizing in-memory joins.",
+    ],
+    links: [{ label: "Case Study", href: "/case-studies/h2all-fastlink" }],
+}
+
 export const EXPERIENCE = [
     {
         company: "Thuý Nga Wedding & Event",
@@ -432,19 +447,7 @@ export const EXPERIENCE = [
             ...(THUY_NGA_LINKS.showcaseRepo ? [{ label: "GitHub Showcase", href: THUY_NGA_LINKS.showcaseRepo }] : []),
         ],
     },
-    {
-        company: "HNC International JSC",
-        role: ".NET Developer (ERP/Logistics)",
-        period: "02/2023 - Present",
-        tech: "WinForms .NET 4.8 (ClickOnce), DevExpress, .NET 8 services, REST + WCF/SOAP gateways, SQL Server/MySQL",
-        achievements: [
-            "Delivered production changes across finance/import workflows, debt reporting, reconciliation, and operations reporting, owning changes from UI to DB.",
-            "Built and maintained .NET 8 services with a multi-tier structure (Handlers/MessageTier/BL/DL/DTO) and integrated desktop workflows through REST and WCF/SOAP gateways.",
-            "Optimized heavy reporting flows through batching, indexing, stored-procedure refactoring, and execution-plan analysis, improving runtime by about 40% and reducing DB query cost by about 30%.",
-            "Handled large search result sets (30k+ rows per search) by chunking queries, pushing filtering and aggregation to SQL, and optimizing in-memory joins.",
-        ],
-        links: [{ label: "Case Study", href: "/case-studies/h2all-fastlink" }],
-    },
+    H2ALL_JOB,
     {
         company: "FPT Software",
         role: "Junior .NET Core Backend Developer (Petronas - Oil & Gas)",
