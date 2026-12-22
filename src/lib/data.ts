@@ -112,13 +112,18 @@ export type WorkId = (typeof WORK)[number]["id"]
 
 /*
  * Where each skill was used. Every entry is backed by PROJECTS, EXPERIENCE, PROFILE.summary or one of the two case study
- * pages. Skills that none of them mention stay out of this list and are shown without a link to any work.
+ * pages, with two additions. Vinh confirmed C# for FPT Software, NZWalks and Mini H2ALL and Swagger for NZWalks. LINQ, DI,
+ * middleware and logging for Thuý Nga were read in its private source code (ThuyNgaWedding.Api). Skills without evidence
+ * stay out of this list and are shown without a link to any work.
  */
 export const SKILL_USE: Partial<Record<Skill, readonly WorkId[]>> = {
-    "C#": ["h2all", "thuy-nga", "bulkybook"],
+    "C#": ["h2all", "thuy-nga", "fpt", "nzwalks", "bulkybook", "mini-h2all"],
     "ASP.NET Core Web API": ["thuy-nga", "fpt", "nzwalks", "mini-h2all"],
     "EF Core": ["thuy-nga", "nzwalks", "mini-h2all"],
-    Logging: ["fpt"],
+    LINQ: ["thuy-nga"],
+    DI: ["thuy-nga"],
+    Middleware: ["thuy-nga"],
+    Logging: ["thuy-nga", "fpt"],
     "SQL Server": ["h2all", "thuy-nga", "fpt", "nzwalks"],
     MySQL: ["h2all", "bulkybook"],
     PostgreSQL: ["mini-h2all"],
@@ -139,7 +144,7 @@ export const SKILL_USE: Partial<Record<Skill, readonly WorkId[]>> = {
     Playwright: ["thuy-nga"],
     "Git/GitHub": ["thuy-nga", "fpt"],
     "TFS (basic)": ["fpt"],
-    "Postman/Swagger": ["fpt"],
+    "Postman/Swagger": ["fpt", "nzwalks"],
     Debugging: ["h2all", "fpt"],
     "Claude Code": ["thuy-nga"],
     "Spec-first Tasks": ["thuy-nga"],
