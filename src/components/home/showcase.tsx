@@ -1,5 +1,5 @@
 import { Walkthrough } from "@/components/home/walkthrough"
-import { Screen, ScreenFrame } from "@/components/shared/screen"
+import { Screen, ScreenFrame, WebsiteTransition } from "@/components/shared/screen"
 import { ViewSwitch } from "@/components/shared/view-switch"
 import { TextLink } from "@/components/ui/text-link"
 import { PROJECTS, SHOWCASE, THUY_NGA_LINKS, type ShowcaseView } from "@/lib/data"
@@ -38,15 +38,19 @@ export function Showcase() {
 
             {views.map((view) => (
                 <figure key={view.id} className={cn("mt-5 hidden", SHOWN_WHEN_CHECKED[view.id])}>
-                    <ScreenFrame>
-                        {view.id === "website" ? (
-                            <Walkthrough>
-                                <Screen id={view.id} alt={view.alt} />
-                            </Walkthrough>
-                        ) : (
+                    {view.id === "website" ? (
+                        <WebsiteTransition>
+                            <ScreenFrame>
+                                <Walkthrough>
+                                    <Screen id={view.id} alt={view.alt} />
+                                </Walkthrough>
+                            </ScreenFrame>
+                        </WebsiteTransition>
+                    ) : (
+                        <ScreenFrame>
                             <Screen id={view.id} alt={view.alt} />
-                        )}
-                    </ScreenFrame>
+                        </ScreenFrame>
+                    )}
                     {/* The minimum height keeps the links below in place when a longer caption is chosen. */}
                     <figcaption className="mt-4 flex min-h-24 flex-wrap content-start items-baseline justify-between gap-x-8 gap-y-1 md:min-h-12 md:flex-nowrap">
                         <span className="text-pretty">{view.caption}</span>

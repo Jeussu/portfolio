@@ -4,7 +4,7 @@ import { CaseStudyLayout, Prose, Section, SubSection } from "@/components/case-s
 import { Comparison, PlainList, Rows, StatStrip } from "@/components/case-study/lists"
 import { QuoteTrace } from "@/components/case-study/quote-trace"
 import { Track } from "@/components/case-study/track"
-import { Screen, ScreenFrame } from "@/components/shared/screen"
+import { Screen, ScreenFrame, WebsiteTransition } from "@/components/shared/screen"
 import { TextLink } from "@/components/ui/text-link"
 import { SHOWCASE, THUY_NGA_LINKS, type ShowcaseView } from "@/lib/data"
 import { pageMetadata } from "@/lib/metadata"
@@ -283,9 +283,11 @@ export default function ThuyNgaCaseStudy() {
             summary="A production platform for a wedding and event decoration business in Hanoi: a public Vietnamese website plus an internal CMS and CRM that follows each deal from first enquiry to a completed event."
             facts={facts}
             image={
-                <ScreenFrame>
-                    <Screen id="website" alt={getView("website").alt} />
-                </ScreenFrame>
+                <WebsiteTransition>
+                    <ScreenFrame>
+                        <Screen id="website" alt={getView("website").alt} />
+                    </ScreenFrame>
+                </WebsiteTransition>
             }
             sections={sections}
             note={{

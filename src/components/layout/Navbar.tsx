@@ -46,7 +46,7 @@ export function Navbar() {
     }, [isOpen])
 
     return (
-        <header className="sticky top-0 z-50 border-b border-border bg-background">
+        <header className="sticky top-0 z-50 border-b border-border bg-background [view-transition-name:site-header]">
             <nav aria-label="Main" className="container mx-auto flex h-14 items-center justify-between gap-6 px-4">
                 <Link
                     href="/"

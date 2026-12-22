@@ -136,6 +136,24 @@
   --ring: 39 87% 60%;
 }
 
+/* The website screen moves between the home page and its case study, below the header, which stays where it is. */
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     html {

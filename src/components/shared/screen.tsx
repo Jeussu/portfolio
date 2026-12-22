@@ -1,3 +1,6 @@
+/// <reference types="react/canary" />
+import { ViewTransition } from "react"
+
 import { staticImageProps } from "@/lib/image"
 import { cn } from "@/lib/utils"
 
@@ -51,5 +54,18 @@ export function ScreenFrame({ className, children }: { className?: string; child
         >
             {children}
         </div>
+    )
+}
+
+/*
+ * The screen of the public website is on the home page and at the top of its case study. The browser moves it from one
+ * place to the other when a visitor follows a link between them. ViewTransition comes with the React version inside
+ * Next.js; the types are still in the canary file.
+ */
+export function WebsiteTransition({ children }: { children: React.ReactNode }) {
+    return (
+        <ViewTransition name="thuy-nga-website" share="morph" default="none">
+            {children}
+        </ViewTransition>
     )
 }
