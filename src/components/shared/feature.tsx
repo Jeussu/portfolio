@@ -1,3 +1,6 @@
+// The width of the visual, for the sizes attribute of an image in it.
+export const FEATURE_VISUAL_WIDTH = "(min-width: 96rem) 70rem, (min-width: 80rem) 54rem, (min-width: 64rem) 38rem, 46rem"
+
 // One large entry: a title and its text next to a wide image or diagram.
 export function Feature({ title, visual, children }: { title: string; visual: React.ReactNode; children: React.ReactNode }) {
     return (

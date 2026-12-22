@@ -29,7 +29,7 @@ const sections = [
     { id: "scope", label: "What I was responsible for" },
     { id: "reconciliation", label: "One problem in detail" },
     { id: "performance", label: "Performance" },
-    { id: "backend-fit", label: "Why it matters for backend" },
+    { id: "backend-fit", label: "What carries over" },
 ]
 
 const businessAreas = [
@@ -125,26 +125,26 @@ const reconciliation: { cells: [string, string] }[] = [
 const results = [
     {
         value: "30k+",
-        label: "Rows",
+        label: "Rows handled reliably",
         text: "Worked on heavy search/report flows where batching and result-set handling were needed to keep production usage stable.",
     },
     {
         value: "~40%",
-        label: "Faster Reports",
+        label: "Faster reports",
         text: "Contributed to performance improvements in critical reporting paths used by finance and operations teams.",
     },
     {
         value: "~30%",
-        label: "Lower Query Cost",
+        label: "Lower query cost",
         text: "Helped reduce expensive query paths through execution plan review, SQL adjustments, and targeted optimization.",
     },
 ]
 
 const backendRelevance = [
-    "Comfortable tracing enterprise request flows from client UI to service wrappers, handlers, business logic, data logic, and database queries.",
-    "Strong fit for backend roles that require workflow-heavy business rules, reporting correctness, and SQL-heavy investigation.",
+    "Tracing enterprise request flows from the client UI to service wrappers, handlers, business logic, data logic, and database queries.",
+    "Working with workflow-heavy business rules, reporting correctness, and SQL-heavy investigation.",
     "Production experience with hybrid service environments where WCF, Web API, wrappers, DTOs, and data validation all matter.",
-    "Legacy/desktop background becomes a strength because it comes with real enterprise complexity, not only CRUD examples.",
+    "A legacy and desktop background with real enterprise complexity, not only CRUD examples.",
 ]
 
 export default function H2AllCaseStudy() {
@@ -165,8 +165,8 @@ export default function H2AllCaseStudy() {
                 <Prose>
                     <p>
                         H2ALL / FastLink supports operations, finance, dispatch, reporting, and internal support processes
-                        across many parts of a logistics business. It is not a simple CRUD application. It is a
-                        workflow-heavy enterprise system with long-lived modules, legacy logic, and many integrations.
+                        across many parts of a logistics business. It is not a simple CRUD application but a workflow-heavy
+                        enterprise system with long-lived modules, legacy logic, and many integrations.
                     </p>
                 </Prose>
                 <SubSection id="platform" title="A modular client-server system">
@@ -222,8 +222,8 @@ export default function H2AllCaseStudy() {
                 <Comparison columns={["The problem", "What I did"]} rows={reconciliation} />
                 <Prose className="mt-6">
                     <p>
-                        The low-level mapping details are not public. The public takeaway is stronger cross-source
-                        consistency, better beginning-balance correctness, and more maintainable reporting logic.
+                        The low-level mapping details are not public. The result is stronger cross-source consistency,
+                        better beginning-balance correctness, and more maintainable reporting logic.
                     </p>
                 </Prose>
             </Section>
@@ -248,7 +248,7 @@ export default function H2AllCaseStudy() {
                 </div>
             </Section>
 
-            <Section id="backend-fit" title="Why this matters for a backend role">
+            <Section id="backend-fit" title="What carries over to other backend work">
                 <PlainList items={backendRelevance} />
             </Section>
         </CaseStudyLayout>

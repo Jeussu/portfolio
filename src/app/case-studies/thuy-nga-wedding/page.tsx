@@ -99,12 +99,12 @@ const quoteRequest = [
         text: "The submission is idempotent, so the same request can arrive twice without harm.",
     },
     {
-        title: "Lead and e-mail are saved together",
-        text: "One transaction holds the lead and the notification e-mail.",
+        title: "Lead and email are saved together",
+        text: "One transaction holds the lead and the notification email.",
         thenLater: true,
     },
     {
-        title: "E-mail goes out in the background",
+        title: "Email goes out in the background",
         text: "It is delivered at least once and carries no customer data.",
     },
 ]
@@ -112,7 +112,7 @@ const quoteRequest = [
 const projects = [
     { term: "Api", text: "HTTP host, controllers, authentication, and authorization." },
     { term: "Core", text: "Domain models and business rules, with no project dependencies." },
-    { term: "Infrastructure", text: "EF Core persistence, media, PDF, bot protection, and e-mail." },
+    { term: "Infrastructure", text: "EF Core persistence, media, PDF, bot protection, and email." },
 ]
 
 const stack = [
@@ -201,7 +201,7 @@ const decisions: { title: string; cells: [string, string] }[] = [
     {
         title: "Transactional outbox, no broker",
         cells: [
-            "Notification e-mails are staged with the request and delivered in the background without operating a broker.",
+            "Notification emails are staged with the request and delivered in the background without operating a broker.",
             "At-least-once delivery. A stable message identifier mitigates duplicates.",
         ],
     },
@@ -243,7 +243,7 @@ const milestones = [
     { code: "M6", text: "Customers, events, appointments, and calendar" },
     { code: "M7", text: "Quotations, pricing, and PDF" },
     { code: "M8", text: "Payment tracking and remaining balance" },
-    { code: "M9", text: "Notifications, e-mail, and SEO completion" },
+    { code: "M9", text: "Notifications, email, and SEO completion" },
     { code: "M10", text: "Security hardening, staging, and UAT" },
     { code: "M11", text: "Production readiness and go-live" },
 ]
@@ -274,7 +274,7 @@ export default function ThuyNgaCaseStudy() {
     return (
         <CaseStudyLayout
             title={THUY_NGA.name}
-            summary="A production platform for a wedding and event decoration business in Hanoi: a public Vietnamese website plus an internal CMS and CRM that follows each deal from first enquiry to a completed event."
+            summary="A production platform for a wedding and event decoration business in Hanoi: a public Vietnamese website plus an internal CMS and CRM that follows each deal from first inquiry to a completed event."
             facts={facts}
             image={<WebsiteScreen />}
             sections={sections}
@@ -296,7 +296,7 @@ export default function ThuyNgaCaseStudy() {
                         <TextLink href={H2ALL.caseStudy} className="pointer-coarse:min-h-0">
                             {H2ALL.name}
                         </TextLink>{" "}
-                        shows assigned work inside a large enterprise platform. Thuý Nga shows full ownership of a smaller system.
+                        was assigned work inside a large enterprise platform. Here I had full ownership of a smaller system.
                     </p>
                 </Prose>
                 <SubSection id="objectives" title="What it had to achieve">
@@ -362,7 +362,7 @@ export default function ThuyNgaCaseStudy() {
                     <Prose className="mt-6">
                         <p>
                             Everything runs in containers behind a reverse proxy that terminates TLS and sets security headers.
-                            Public images and video come from a media CDN, and e-mail leaves through an SMTP relay.
+                            Public images and video come from a media CDN, and email leaves through an SMTP relay.
                         </p>
                         <p className="text-sm text-muted-foreground">
                             This is an abstracted view. Hostnames, network layout, hosting provider, and operational details are

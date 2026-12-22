@@ -10,7 +10,7 @@ import { PROFILE } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 const navItems = [
-    { name: "Case Studies", href: "/case-studies" },
+    { name: "Case studies", href: "/case-studies" },
     { name: "Projects", href: "/projects" },
     { name: "Experience", href: "/experience" },
     { name: "Contact", href: "/contact" },

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { Feature } from "@/components/shared/feature"
+import { Feature, FEATURE_VISUAL_WIDTH } from "@/components/shared/feature"
 import { LayerPath } from "@/components/shared/layer-path"
 import { PageBody, PageHeader } from "@/components/shared/page-header"
 import { WebsiteScreen } from "@/components/shared/screen"
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const caseStudies = [
-    { ...THUY_NGA, visual: <WebsiteScreen /> },
+    { ...THUY_NGA, visual: <WebsiteScreen sizes={FEATURE_VISUAL_WIDTH} /> },
     { ...H2ALL, visual: <LayerPath layers={H2ALL.layers} depth={H2ALL.layers.length - 1} all className="max-w-[44rem]" /> },
 ]
 
@@ -25,7 +25,7 @@ export default function CaseStudiesPage() {
         <PageBody>
             <PageHeader
                 title="Case studies"
-                intro="Two views of production work: a client system I owned from first commit to go-live, and assigned modules inside a large enterprise platform."
+                intro="Two views of production work: a client system I owned from requirements to go-live, and assigned modules inside a large enterprise platform."
             />
             <div className="mt-10 lg:mt-14">
                 {caseStudies.map(({ name, ownership, caseStudy, visual }) => (

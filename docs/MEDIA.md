@@ -4,7 +4,7 @@ Where the images and the video on the site come from. Every file listed here was
 personal data before it was added.
 
 **Permission:** the client allows the use of the Thuý Nga website, brand, and photos in this portfolio. The NZWalks and
-BulkyBook demos are Do The Vinh's own projects.
+BulkyBook demos are Do The Vinh's own projects. The portrait and the certificates are Do The Vinh's own.
 
 | File | Source | Captured | Permission | Demo data |
 | --- | --- | --- | --- | --- |
@@ -22,6 +22,13 @@ BulkyBook demos are Do The Vinh's own projects.
 | `public/images/thuy-nga/walkthrough-poster.webp` | First frame of the video | 2026-12-22 | Client | No, public website |
 | `public/images/projects/nzwalks.webp` | Swagger page of the NZWalks demo on Somee | 2026-12-22 | Own project | No customer data |
 | `public/images/projects/bulkybook.webp` | Home page of the BulkyBook demo on Somee | 2026-12-22 | Own project | No customer data |
+| `src/app/case-studies/thuy-nga-wedding/social-screenshot.jpg` | Top of `website.webp`, as a JPEG for the link preview | 2026-12-22 | Client | No, public website |
+| `public/images/avatar.jpg` | Portrait of Do The Vinh | Not recorded | Own | No |
+| `public/images/certificates/greenwich-bachelor.png` | Degree certificate, University of Greenwich | Issued 18 July 2022 | Own | No |
+| `public/images/certificates/aspnet-core-web-api-udemy-2026.jpg` | Udemy course certificate | Issued 13 April 2026 | Own | No |
+| `public/images/certificates/responsive-portfolio-udemy-2025.jpg` | Udemy course certificate | Issued 25 December 2025 | Own | No |
+| `src/app/icon.svg`, `favicon.ico`, `apple-icon.png` | Drawn for this website: two nodes on a stepped line | 2026-12-22 | Own | No |
+| `docs/home.webp` | Home page of this website, dark theme, 1440 × 900 | 2026-12-22 | Own | No |
 
 ## Demo data
 

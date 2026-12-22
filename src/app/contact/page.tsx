@@ -34,7 +34,7 @@ const bestFit = [
 export default function ContactPage() {
     return (
         <PageBody>
-            <PageHeader title="Contact" intro="Open to full-stack .NET roles with a backend focus." />
+            <PageHeader title="Contact" intro={PROFILE.openTo} />
 
             <div className="mt-10 lg:mt-14">
                 <a

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 
-export type TrackItem = {
+type TrackItem = {
     // Short code in front of the text.
     code?: string
     text: string

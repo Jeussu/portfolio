@@ -7,7 +7,7 @@ import { LEG_MS, positionAt } from "@/lib/pace"
 import { tween } from "@/lib/tween"
 import { cn } from "@/lib/utils"
 
-export type TraceStep = {
+type TraceStep = {
     title: string
     text: string
     // The way to the next step is not part of the request itself; it happens later, in the background.

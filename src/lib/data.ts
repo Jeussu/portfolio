@@ -1,12 +1,11 @@
 export const PROFILE = {
     name: "Do The Vinh",
     title: "Fullstack .NET Developer (Backend-focused)",
-    stack: "ASP.NET Core, SQL Server, WinForms/DevExpress, ReactJS",
-    headline: "Fullstack .NET Developer (Backend-focused) | ASP.NET Core, SQL Server, WinForms/DevExpress, ReactJS",
     tagline:
         "4+ years building ERP and logistics systems in .NET, from SQL tuning and reconciliation to a full-stack platform running in production.",
     supporting:
         "Backend-focused full-stack .NET developer with 4+ years of .NET experience, mainly building ERP and logistics systems across finance, reporting, reconciliation, and workflow-heavy operations, from ASP.NET Core services to WinForms/DevExpress client-server applications.",
+    openTo: "Open to full-stack .NET roles with a backend focus.",
     location: "Hanoi, Vietnam",
     summary:
         "Strong in C#, ASP.NET Core, EF Core, SQL Server/MySQL, OOP/design patterns, and service integration (REST, WCF/SOAP); improved heavy reporting runtime by about 40% and reduced DB cost by about 30%. Delivered a paid production full-stack platform end to end as sole engineer (ASP.NET Core 10 + Next.js/React), using AI coding agents under spec-first, CI-gated review.",
@@ -55,13 +54,13 @@ export const H2ALL = {
 export const METRICS = [
     {
         value: "~40%",
-        label: "Report runtime improvement",
+        label: "Faster reports",
         description: "Improved heavy finance and reporting flows used by operations and finance teams.",
         href: "/case-studies/h2all-fastlink#performance",
     },
     {
         value: "~30%",
-        label: "Lower DB/query cost",
+        label: "Lower query cost",
         description: "Reduced expensive report/query paths through plan review, query cleanup, and targeted indexing.",
         href: "/case-studies/h2all-fastlink#performance",
     },
@@ -189,7 +188,7 @@ export const SKILL_USE: Partial<Record<Skill, readonly WorkId[]>> = {
     "ClickOnce Deployment": ["h2all"],
 }
 
-export type TraceNode = { title: string; description: string }
+type TraceNode = { title: string; description: string }
 
 export type TraceSystem = {
     id: string
@@ -224,7 +223,7 @@ export const TRACE_SYSTEMS: [TraceSystem, TraceSystem] = [
     },
 ]
 
-export type ReportStep = {
+type ReportStep = {
     title: string
     text: string
     // Index of the layer the step happens in, or "all" for the whole path.
@@ -382,7 +381,7 @@ export const PROJECTS: Project[] = [
         summary:
             "A capstone .NET Web API with EF Core, PostgreSQL, and Docker Compose, covered by 40+ xUnit tests. It is capstone work, not enterprise production.",
         stack: ".NET Web API, EF Core, PostgreSQL, Docker Compose, xUnit",
-        note: "No public repo or demo is shared for this capstone.",
+        note: "This capstone has no public repository or demo.",
         onHome: true,
     },
 ]

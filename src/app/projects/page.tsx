@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { Feature } from "@/components/shared/feature"
+import { Feature, FEATURE_VISUAL_WIDTH } from "@/components/shared/feature"
 import { LinkRow } from "@/components/shared/link-row"
 import { Facts } from "@/components/shared/lists"
 import { PageBody, PageHeader } from "@/components/shared/page-header"
@@ -26,7 +26,7 @@ export default function ProjectsPage() {
             />
 
             <div className="mt-10 lg:mt-14">
-                <Feature title={THUY_NGA.name} visual={<WebsiteScreen />}>
+                <Feature title={THUY_NGA.name} visual={<WebsiteScreen sizes={FEATURE_VISUAL_WIDTH} />}>
                     <p className="mt-4 text-pretty">{THUY_NGA.summary}</p>
                     <p className="mt-3 text-pretty text-sm text-muted-foreground">{THUY_NGA.stack}</p>
                     <LinkRow links={THUY_NGA_LINKS} about={THUY_NGA.name} className="mt-5" />

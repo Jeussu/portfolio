@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
  * The rail joins the dots of a column of nodes with a single SVG path, so one number (--progress, 0 to 1, set on any
  * ancestor) places the request. Its geometry mirrors the nodes: 56 px rows and a dot 24 px from the left edge.
  */
-export type RailLayout = { width: number; height: number; path: string; dots: { x: number; y: number }[] }
+type RailLayout = { width: number; height: number; path: string; dots: { x: number; y: number }[] }
 
 const ROW = 56
 const DOT_X = 24
