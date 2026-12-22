@@ -47,7 +47,8 @@ npm start
 - `src/app/case-studies/h2all-fastlink/page.tsx` - flagship enterprise case study route
 - `src/app/case-studies/thuy-nga-wedding/page.tsx` - end-to-end client production delivery case study route
 - `src/components/home` - home page sections
-- `src/components/case-study` - case study UI pieces such as the architecture diagrams and table of contents
+- `src/components/case-study` - the layout both case studies share, their lists, and their diagrams
+- `src/components/shared` - pieces used on several pages, such as the request rail, the view switch, and the product screens
 - `src/components/layout` - navbar and footer
 - `src/components/projects` - project listing UI
 - `src/lib/data.ts` - shared profile, metrics, skills, projects, experience, and certificates
