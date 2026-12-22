@@ -1,20 +1,38 @@
 import type { Metadata } from "next"
-import { Check, Database, FileSearch, Network, ReceiptText, Workflow } from "lucide-react"
 
-import { ArchitectureDiagram } from "@/components/case-study/architecture"
-import { TOC } from "@/components/case-study/toc"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { LayerExplorer, type Layer } from "@/components/case-study/layer-explorer"
+import { CaseStudyLayout, Prose, Section, SubSection } from "@/components/case-study/layout"
+import { Comparison, PlainList, Rows, StatStrip } from "@/components/shared/lists"
+import { QueryExample } from "@/components/case-study/query-example"
+import { TextLink } from "@/components/ui/text-link"
+import { H2ALL, H2ALL_JOB, THUY_NGA } from "@/lib/data"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
     title: "H2ALL / FastLink Case Study",
     description:
         "Flagship case study covering enterprise ERP/logistics work in finance-related reporting, reconciliation, hybrid service flows, and backend-oriented .NET problem solving.",
-    path: "/case-studies/h2all-fastlink",
+    path: H2ALL.caseStudy,
+    ownImage: true,
 })
 
-const platformAreas = [
+const facts = [
+    { label: "Role", value: `${H2ALL_JOB.role}, ${H2ALL_JOB.company}` },
+    { label: "Period", value: H2ALL_JOB.period },
+    { label: "Stack", value: H2ALL.stack },
+    { label: "Source code", value: <TextLink href="#nda">Proprietary, see the NDA note</TextLink> },
+]
+
+const sections = [
+    { id: "overview", label: "What the system is" },
+    { id: "architecture", label: "How it is layered" },
+    { id: "scope", label: "What I was responsible for" },
+    { id: "reconciliation", label: "One problem in detail" },
+    { id: "performance", label: "Performance" },
+    { id: "backend-fit", label: "What carries over" },
+]
+
+const businessAreas = [
     "Checkpoint",
     "WareHouse",
     "Finance",
@@ -27,333 +45,212 @@ const platformAreas = [
     "Internal Support / Tooling",
 ]
 
-const scopeAreas = [
-    "Finance-related logic and reporting flows",
-    "Import operations and import fee workflows",
-    "Receivables / debt / revenue reporting",
-    "Customs-clearance bulk mail workflows",
-    "International statement handover approval workflow",
-    "End-to-end tracing from WinForms form to BL / DL / DB",
+const layers: [Layer, Layer, Layer, Layer] = [
+    {
+        name: H2ALL.layers[0],
+        role: "The operational screens and the reporting of the platform.",
+        work: ["Tracing production logic from the WinForms form down to the database"],
+    },
+    {
+        name: H2ALL.layers[1],
+        role: "The service and network layer. Requests reach the business logic through a mix of WCF, Web API, and internal wrappers.",
+        work: ["Following requests through the service wrappers", "Hybrid flows where wrappers, DTOs, and data validation all matter"],
+    },
+    {
+        name: H2ALL.layers[2],
+        role: "Validation, workflow rules, and DTO and request handling, including audit, workflow, and history-aware modules.",
+        work: [
+            "Import fee, debt handoff, and approval workflows",
+            "Customs-clearance bulk mail processing",
+            "Beginning-balance handling in import debt reports",
+        ],
+    },
+    {
+        name: H2ALL.layers[3],
+        role: "Reporting queries, reconciliation logic, and SQL-heavy business flows on SQL Server, with MySQL and integration data.",
+        work: [
+            "Receivables, debt, and revenue reporting",
+            "Reconciliation rules and multi-source aggregation",
+            "Execution plan review and SQL adjustments",
+        ],
+    },
+]
+
+const problems = [
+    {
+        term: "Import finance and reporting",
+        text: "Receivables, debt, and revenue reporting: detailed import debt reports, beginning-balance logic, and report validation in finance-related flows.",
+    },
+    {
+        term: "Workflow-heavy operations",
+        text: "Import fee workflows, debt handoff, the approval workflow for international statement handover, and customs-clearance bulk mail.",
+    },
+    {
+        term: "Data correctness",
+        text: "Reconciliation rules, multi-source aggregation, and validation of legacy reporting and business logic.",
+    },
+    {
+        term: "Cross-layer tracing",
+        text: "Following production logic from the UI into wrappers, handlers, business logic (BL), data logic (DL), and SQL to find the real source of an issue.",
+    },
+]
+
+const reconciliation: { cells: [string, string] }[] = [
+    {
+        cells: [
+            "Legacy debt balances and shipment data come from different sources and have to be matched.",
+            "Identified the correct business-key relationship between legacy debt-balance data and shipment/reference data.",
+        ],
+    },
+    {
+        cells: [
+            "Finance works with the result, so the report has to start from the right beginning balance.",
+            "Refined beginning-balance handling so prior balances were carried into the report correctly.",
+        ],
+    },
+    {
+        cells: [
+            "Incomplete keys and edge cases can match records that do not belong together.",
+            "Filtered incomplete keys and reconciliation edge cases to reduce incorrect matches across data sources.",
+        ],
+    },
+    {
+        cells: [
+            "The logic sits in a legacy reporting flow that feeds finance-facing outputs.",
+            "Made the reporting logic easier to validate and maintain, which improved confidence in finance-facing outputs.",
+        ],
+    },
+]
+
+const results = [
+    {
+        value: "30k+",
+        label: "Rows handled reliably",
+        text: "Worked on heavy search/report flows where batching and result-set handling were needed to keep production usage stable.",
+    },
+    {
+        value: "~40%",
+        label: "Faster reports",
+        text: "Contributed to performance improvements in critical reporting paths used by finance and operations teams.",
+    },
+    {
+        value: "~30%",
+        label: "Lower query cost",
+        text: "Helped reduce expensive query paths through execution plan review, SQL adjustments, and targeted optimization.",
+    },
 ]
 
 const backendRelevance = [
-    "Comfortable tracing enterprise request flows from client UI to service wrappers, handlers, business logic, data logic, and database queries.",
-    "Strong fit for backend roles that require workflow-heavy business rules, reporting correctness, and SQL-heavy investigation.",
+    "Tracing enterprise request flows from the client UI to service wrappers, handlers, business logic, data logic, and database queries.",
+    "Working with workflow-heavy business rules, reporting correctness, and SQL-heavy investigation.",
     "Production experience with hybrid service environments where WCF, Web API, wrappers, DTOs, and data validation all matter.",
-    "Legacy/desktop background becomes a strength because it comes with real enterprise complexity, not only CRUD examples.",
+    "A legacy and desktop background with real enterprise complexity, not only CRUD examples.",
 ]
 
 export default function H2AllCaseStudy() {
     return (
-        <div className="container mx-auto px-4 py-12 lg:py-24">
-            <div className="flex flex-col gap-12 lg:flex-row">
-                <aside className="hidden w-64 flex-shrink-0 lg:block">
-                    <TOC />
-                </aside>
-
-                <div className="min-w-0 flex-1">
-                    <div className="mb-12">
-                        <Badge className="mb-4" variant="secondary">
-                            Flagship Case Study
-                        </Badge>
-                        <h1 className="mb-6 text-4xl font-extrabold tracking-tight lg:text-5xl">H2ALL / FastLink</h1>
-                        <p className="text-xl leading-relaxed text-muted-foreground">
-                            Enterprise ERP/logistics experience focused on reporting, reconciliation, finance-related logic,
-                            import workflows, and backend-oriented tracing in a large modular WinForms + services environment.
+        <CaseStudyLayout
+            title={H2ALL.name}
+            summary="A large, long-lived enterprise ERP that supports logistics operations end to end. I worked on assigned finance, import, reporting, and reconciliation workflows inside it. I did not own the full platform."
+            facts={facts}
+            sections={sections}
+            note={{
+                id: "nda",
+                title: "NDA note",
+                text: "This case study describes system context, architecture direction, assigned work areas, and safe public outcomes without exposing proprietary source code or sensitive business data.",
+            }}
+            next={THUY_NGA}
+        >
+            <Section id="overview" title="What the system is">
+                <Prose>
+                    <p>
+                        H2ALL / FastLink supports operations, finance, dispatch, reporting, and internal support processes
+                        across many parts of a logistics business. It is not a simple CRUD application but a workflow-heavy
+                        enterprise system with long-lived modules, legacy logic, and many integrations.
+                    </p>
+                </Prose>
+                <SubSection id="platform" title="A modular client-server system">
+                    <Prose>
+                        <p>
+                            The client side is mostly WinForms. Behind it are modular backend and service flows, reporting
+                            logic, hybrid communication, and more than one persistence source.
                         </p>
-                        <div className="mt-6 flex flex-wrap gap-2">
-                            <Badge variant="outline">.NET / C#</Badge>
-                            <Badge variant="outline">WinForms / WPF</Badge>
-                            <Badge variant="outline">WCF + Web API</Badge>
-                            <Badge variant="outline">SQL Server / MySQL</Badge>
-                            <Badge variant="outline">ERP / Logistics / Finance</Badge>
-                        </div>
-                        <p className="mt-6 max-w-4xl text-sm leading-relaxed text-foreground/80">
-                            Supported outcomes in key areas include ~40% faster report runtime, ~30% lower query cost,
-                            and safer handling of 30k+ rows in heavy report/search flows.
+                    </Prose>
+                </SubSection>
+                <SubSection id="business-context" title="Business areas on the platform">
+                    <ul className="mt-4 max-w-[52rem] columns-2 gap-x-6 border-b border-border sm:gap-x-10">
+                        {businessAreas.map((area) => (
+                            <li key={area} className="break-inside-avoid border-t border-border py-2.5">
+                                {area}
+                            </li>
+                        ))}
+                    </ul>
+                </SubSection>
+            </Section>
+
+            <Section id="architecture" title="How it is layered">
+                <Prose>
+                    <p>
+                        The system follows a layered, modular direction, often described internally through MessageTier,
+                        NetworkTier, and DataTier boundaries. Select a layer to see what it does and which of my work
+                        reached it.
+                    </p>
+                </Prose>
+                <LayerExplorer layers={layers} />
+            </Section>
+
+            <Section id="scope" title="What I was responsible for">
+                <Prose>
+                    <p>
+                        I worked on business-rule-heavy modules and reporting flows where correctness, maintainability, and
+                        cross-layer tracing mattered. A large part of the job was following production logic from WinForms
+                        screens down to the SQL queries, to validate or improve the result.
+                    </p>
+                </Prose>
+                <SubSection id="problems" title="The problems I worked on">
+                    <Rows rows={problems} />
+                </SubSection>
+            </Section>
+
+            <Section id="reconciliation" title="One problem in detail: reconciling an import debt report">
+                <Prose>
+                    <p>
+                        One representative contribution was improving detailed import debt reporting and beginning-balance
+                        reconciliation in a legacy reporting flow.
+                    </p>
+                </Prose>
+                <Comparison columns={["The problem", "What I did"]} rows={reconciliation} />
+                <Prose className="mt-6">
+                    <p>
+                        The low-level mapping details are not public. The result is stronger cross-source consistency,
+                        better beginning-balance correctness, and more maintainable reporting logic.
+                    </p>
+                </Prose>
+            </Section>
+
+            <Section id="performance" title="Performance and data handling">
+                <StatStrip stats={results} className="md:grid-cols-3" />
+                <Prose className="mt-6">
+                    <p>
+                        The work was not only about speed. It was equally about business correctness, safe reconciliation,
+                        and maintaining trust in finance and report outputs.
+                    </p>
+                </Prose>
+                <div className="mt-14">
+                    <h3 className="text-heading">A query change, by example</h3>
+                    <Prose>
+                        <p>
+                            This example shows the techniques behind that work: pushing filtering and aggregation into SQL,
+                            and indexing for the query.
                         </p>
-                    </div>
-
-                    <div className="space-y-24">
-                        <section id="overview" className="scroll-mt-24">
-                            <h2 className="mb-4 text-2xl font-bold">Overview</h2>
-                            <p className="mb-6 text-lg leading-relaxed">
-                                H2ALL / FastLink is a large, long-lived enterprise logistics ERP/platform supporting
-                                end-to-end operations. My work was not ownership of the full platform. I worked on
-                                assigned finance, import, reporting, and reconciliation workflows inside that broader
-                                system, with emphasis on correctness, maintainability, and enterprise code tracing.
-                            </p>
-                            <div className="mb-6 grid gap-4 md:grid-cols-3">
-                                <Card>
-                                    <CardHeader className="pb-2">
-                                        <CardTitle className="text-base">Assigned Scope</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-sm leading-relaxed text-muted-foreground">
-                                            Finance-related workflows, import operations, reporting, reconciliation, and workflow-heavy business modules.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader className="pb-2">
-                                        <CardTitle className="text-base">System Direction</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-sm leading-relaxed text-muted-foreground">
-                                            WinForms/WPF client work tied to WCF, Web API, internal wrappers, business logic, and SQL-heavy persistence.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader className="pb-2">
-                                        <CardTitle className="text-base">Representative Outcomes</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-sm leading-relaxed text-muted-foreground">
-                                            Faster reporting, lower query cost, stronger reconciliation accuracy, and safer large-result handling in supported areas.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                            </div>
-                            <div className="rounded-lg border-l-4 border-primary bg-muted/50 p-6">
-                                <h4 className="mb-2 font-semibold">My role in this environment</h4>
-                                <p className="leading-relaxed text-muted-foreground">
-                                    I worked on business-rule-heavy modules and reporting flows where correctness,
-                                    maintainability, and cross-layer tracing mattered. A large part of the job was
-                                    following production logic from WinForms screens into service wrappers, handlers,
-                                    business logic, data access, and SQL queries to validate or improve the result.
-                                </p>
-                            </div>
-                        </section>
-
-                        <section id="business-context" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">Business Context</h2>
-                            <p className="mb-6 leading-relaxed text-muted-foreground">
-                                The platform supports operational, finance, and reporting workflows across multiple parts
-                                of the logistics business. It is not a simple CRUD application; it is a workflow-heavy
-                                enterprise system with long-lived modules, legacy logic, and integration-heavy operations.
-                            </p>
-                            <div className="flex flex-wrap gap-3">
-                                {platformAreas.map((area) => (
-                                    <Badge key={area} variant="secondary" className="px-3 py-1 text-sm font-normal">
-                                        {area}
-                                    </Badge>
-                                ))}
-                            </div>
-                        </section>
-
-                        <section id="platform" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">What the Platform Is</h2>
-                            <div className="grid gap-6 md:grid-cols-2">
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-lg">Large Enterprise ERP / Platform</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="leading-relaxed text-muted-foreground">
-                                            A long-lived logistics platform supporting operations, finance, dispatch,
-                                            reporting, and internal support processes across multiple business areas.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-lg">Modular Client-Server System</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="leading-relaxed text-muted-foreground">
-                                            Heavily WinForms-based on the client side, with modular backend/service
-                                            flows, reporting logic, hybrid communication, and multiple persistence sources.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </section>
-
-                        <section id="architecture" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">Architecture Direction</h2>
-                            <p className="mb-6 text-muted-foreground">
-                                The system followed a layered, modular enterprise direction often described internally
-                                through MessageTier / NetworkTier / DataTier style boundaries. In practice, work moved
-                                through WinForms clients, hybrid WCF/Web API/internal wrappers, business logic, data logic,
-                                and SQL-heavy persistence/reporting layers.
-                            </p>
-                            <ArchitectureDiagram />
-
-                            <div className="mt-8 grid gap-4 md:grid-cols-5">
-                                {[
-                                    "WinForms / WPF UI",
-                                    "Service Wrapper / Network Layer",
-                                    "Handler / Validation",
-                                    "Business Logic",
-                                    "Data Layer / DB",
-                                ].map((step, index) => (
-                                    <div key={step} className="rounded-lg border bg-card p-4 text-center">
-                                        <div className="mb-2 text-sm font-semibold text-primary">Step {index + 1}</div>
-                                        <p className="text-sm text-muted-foreground">{step}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-
-                        <section id="scope" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">My Scope</h2>
-                            <div className="grid gap-6 md:grid-cols-2">
-                                {scopeAreas.map((item) => (
-                                    <Card key={item} className="h-full">
-                                        <CardContent className="flex items-start gap-3 p-6">
-                                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
-                                            <p className="leading-relaxed text-muted-foreground">{item}</p>
-                                        </CardContent>
-                                    </Card>
-                                ))}
-                            </div>
-                        </section>
-
-                        <section id="problems" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">Key Problems I Worked On</h2>
-                            <div className="grid gap-6 md:grid-cols-2">
-                                <ProblemCard
-                                    icon={<ReceiptText className="h-5 w-5 text-primary" />}
-                                    title="Import Finance & Reporting"
-                                    description="Detailed import debt reports, beginning-balance logic, and revenue/report validation in finance-related flows."
-                                />
-                                <ProblemCard
-                                    icon={<Workflow className="h-5 w-5 text-primary" />}
-                                    title="Workflow-Heavy Operations"
-                                    description="Import fee workflows, debt handoff, approval flows, and customs-clearance bulk mail processing."
-                                />
-                                <ProblemCard
-                                    icon={<FileSearch className="h-5 w-5 text-primary" />}
-                                    title="Data Correctness"
-                                    description="Reconciliation rules, multi-source aggregation, and validation of legacy reporting/business logic."
-                                />
-                                <ProblemCard
-                                    icon={<Network className="h-5 w-5 text-primary" />}
-                                    title="Cross-Layer Tracing"
-                                    description="Following production logic from UI into wrappers, handlers, BL, DL, and SQL to find the real source of issues."
-                                />
-                            </div>
-                        </section>
-
-                        <section id="reconciliation" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">Representative Contribution: Import Debt Reporting Reconciliation</h2>
-                            <div className="rounded-xl border border-primary/20 bg-primary/5 p-6">
-                                <p className="mb-4 text-lg leading-relaxed">
-                                    One representative contribution was improving detailed import debt reporting and
-                                    beginning-balance reconciliation logic in a legacy reporting flow.
-                                </p>
-                                <ul className="space-y-3 text-muted-foreground">
-                                    <li className="flex items-start gap-3">
-                                        <Database className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                                        <span>Identified the correct business-key relationship between legacy debt-balance data and shipment/reference data.</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Database className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                                        <span>Refined beginning-balance handling so prior balances were carried into the report correctly.</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Database className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                                        <span>Filtered incomplete keys and reconciliation edge cases to reduce incorrect matches across data sources.</span>
-                                    </li>
-                                    <li className="flex items-start gap-3">
-                                        <Database className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                                        <span>Made the reporting logic easier to validate and maintain, which improved confidence in finance-facing outputs.</span>
-                                    </li>
-                                </ul>
-                                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                                    The low-level mapping details stayed important during implementation, but the public takeaway is stronger cross-source consistency,
-                                    better beginning-balance correctness, and more maintainable reporting logic.
-                                </p>
-                            </div>
-                        </section>
-
-                        <section id="performance" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">Performance & Data Handling</h2>
-                            <div className="grid gap-6 md:grid-cols-3">
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-lg">30k+ Rows</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="leading-relaxed text-muted-foreground">
-                                            Worked on heavy search/report flows where batching and result-set handling were needed to keep production usage stable.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-lg">~40% Faster Reports</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="leading-relaxed text-muted-foreground">
-                                            Contributed to performance improvements in critical reporting paths used by finance and operations teams.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-lg">~30% Lower Query Cost</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="leading-relaxed text-muted-foreground">
-                                            Helped reduce expensive query paths through execution plan review, SQL adjustments, and targeted optimization.
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                            </div>
-
-                            <div className="mt-6 rounded-lg border-l-4 border-amber-500 bg-muted p-6 text-sm text-foreground/80">
-                                <strong>Why this matters:</strong> the work was not only about speed. It was equally about
-                                business correctness, safe reconciliation, and maintaining trust in finance/report outputs.
-                            </div>
-                        </section>
-
-                        <section id="backend-fit" className="scroll-mt-24">
-                            <h2 className="mb-6 text-2xl font-bold">Why This Experience Matters for Backend Roles</h2>
-                            <ul className="space-y-4">
-                                {backendRelevance.map((item) => (
-                                    <li key={item} className="flex items-start gap-4 rounded-lg border bg-background/50 p-4">
-                                        <div className="rounded-full bg-green-100 p-1 dark:bg-green-900/30">
-                                            <Check className="h-4 w-4 text-green-600 dark:text-green-400" />
-                                        </div>
-                                        <span className="text-foreground">{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
-
-                        <div className="mt-12 mb-12 rounded-lg border-l-4 border-amber-500 bg-muted p-6 text-sm text-foreground/80">
-                            <strong>NDA Disclaimer:</strong> This case study describes system context, architecture direction,
-                            assigned work areas, and safe public outcomes without exposing proprietary source code or sensitive business data.
-                        </div>
-                    </div>
+                    </Prose>
+                    <QueryExample />
                 </div>
-            </div>
-        </div>
-    )
-}
+            </Section>
 
-function ProblemCard({
-    icon,
-    title,
-    description,
-}: {
-    icon: React.ReactNode
-    title: string
-    description: string
-}) {
-    return (
-        <Card className="h-full">
-            <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-lg">
-                    {icon}
-                    {title}
-                </CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="leading-relaxed text-muted-foreground">{description}</p>
-            </CardContent>
-        </Card>
+            <Section id="backend-fit" title="What carries over to other backend work">
+                <PlainList items={backendRelevance} />
+            </Section>
+        </CaseStudyLayout>
     )
 }

@@ -5,7 +5,6 @@ import "./globals.css"
 
 import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
-import { MotionProvider } from "@/components/shared/MotionProvider"
 import { ThemeProvider } from "@/components/shared/ThemeProvider"
 import { PROFILE, SITE_URL } from "@/lib/data"
 import { DEFAULT_TITLE, SITE_NAME } from "@/lib/metadata"
@@ -66,25 +65,32 @@ export default function RootLayout({
     children: React.ReactNode
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
-            <body
-                className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-background text-foreground antialiased transition-colors duration-300`}
-            >
+        // "dark" is the server default, so the theme is right before (or without) JavaScript.
+        // next-themes swaps the class before first paint when the visitor saved another choice.
+        <html
+            lang="en"
+            className={`${geistSans.variable} ${geistMono.variable} dark`}
+            // Smooth scrolling is for links within a page. A new page starts at its top at once.
+            data-scroll-behavior="smooth"
+            suppressHydrationWarning
+        >
+            <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+                <a
+                    href="#main"
+                    className="sr-only rounded-md bg-action px-4 py-3 text-sm font-medium text-action-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60] focus:px-4 focus:py-3"
+                >
+                    Skip to content
+                </a>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
                 />
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="system"
-                    enableSystem
-                    disableTransitionOnChange
-                >
-                    <MotionProvider>
-                        <Navbar />
-                        <main className="flex flex-1 flex-col">{children}</main>
-                        <Footer />
-                    </MotionProvider>
+                <ThemeProvider>
+                    <Navbar />
+                    <main id="main" tabIndex={-1} className="flex flex-1 scroll-mt-14 flex-col outline-none">
+                        {children}
+                    </main>
+                    <Footer />
                 </ThemeProvider>
             </body>
         </html>

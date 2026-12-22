@@ -1,31 +1,23 @@
 "use client"
 
-import Link from "next/link"
-import { RotateCcw } from "lucide-react"
+import { StoppedRequest } from "@/components/shared/stopped-request"
+import { Button } from "@/components/ui/button"
 
-export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function ErrorPage({ retry }: { error: unknown; retry: () => void }) {
     return (
-        <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-            <h1 className="mb-4 text-3xl font-bold">Something went wrong</h1>
-            <p className="mb-8 max-w-md text-muted-foreground">
-                The page could not be displayed. Please try again, or go back to the home page.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                    type="button"
-                    onClick={reset}
-                    className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                >
-                    <RotateCcw className="mr-2 h-4 w-4" />
-                    Try again
-                </button>
-                <Link
-                    href="/"
-                    className="inline-flex items-center justify-center rounded-md border border-border px-6 py-3 font-medium transition-colors hover:bg-accent"
-                >
-                    Back to Home
-                </Link>
-            </div>
-        </div>
+        <StoppedRequest
+            title="Something went wrong"
+            text="The page could not be displayed, so try again or go back to the home page."
+            nodes={["Your browser", "This website", "An unexpected error", "The page you asked for"]}
+        >
+            <Button type="button" size="lg" onClick={() => retry()}>
+                Try again
+            </Button>
+            <Button asChild size="lg" variant="outline">
+                {/* A plain link loads the home page from scratch, without anything from the page that failed. */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a href="/">Go to the home page</a>
+            </Button>
+        </StoppedRequest>
     )
 }
