@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { ExperienceContent } from "@/components/experience/experience-content"
+import { MotionProvider } from "@/components/shared/MotionProvider"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
@@ -11,5 +12,9 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default function ExperiencePage() {
-    return <ExperienceContent />
+    return (
+        <MotionProvider>
+            <ExperienceContent />
+        </MotionProvider>
+    )
 }

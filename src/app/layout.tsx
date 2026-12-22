@@ -5,7 +5,6 @@ import "./globals.css"
 
 import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
-import { MotionProvider } from "@/components/shared/MotionProvider"
 import { ThemeProvider } from "@/components/shared/ThemeProvider"
 import { PROFILE, SITE_URL } from "@/lib/data"
 import { DEFAULT_TITLE, SITE_NAME } from "@/lib/metadata"
@@ -90,13 +89,11 @@ export default function RootLayout({
                     enableSystem={false}
                     disableTransitionOnChange
                 >
-                    <MotionProvider>
-                        <Navbar />
-                        <main id="main" tabIndex={-1} className="flex flex-1 scroll-mt-14 flex-col outline-none">
-                            {children}
-                        </main>
-                        <Footer />
-                    </MotionProvider>
+                    <Navbar />
+                    <main id="main" tabIndex={-1} className="flex flex-1 scroll-mt-14 flex-col outline-none">
+                        {children}
+                    </main>
+                    <Footer />
                 </ThemeProvider>
             </body>
         </html>
