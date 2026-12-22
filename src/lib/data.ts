@@ -91,14 +91,64 @@ export const SKILLS = {
         "DevExpress UI/Reporting",
         "ClickOnce Deployment",
     ],
-    domain: [
-        "ERP / Logistics Systems",
-        "Finance / Receivables / Debt Logic",
-        "Import Operations",
-        "Reporting / BI Workflows",
-        "Audit / History-Oriented Systems",
-        "Multi-Source Aggregation",
-    ],
+} as const
+
+export type Skill = (typeof SKILLS)[keyof typeof SKILLS][number]
+
+export const DOMAIN_KNOWLEDGE =
+    "Business domains: ERP and logistics systems, finance, receivables and debt logic, import operations, reporting and BI workflows, audit and history-oriented systems, and multi-source aggregation."
+
+// The work on the skills section of the home page, with the role or kind of project it was.
+export const WORK = [
+    { id: "h2all", name: "H2ALL / FastLink", note: "HNC International JSC" },
+    { id: "thuy-nga", name: "Thuý Nga Wedding & Event", note: "Sole engineer" },
+    { id: "fpt", name: "FPT Software", note: "Petronas, oil and gas" },
+    { id: "nzwalks", name: "NZWalks", note: "Backend practice project" },
+    { id: "bulkybook", name: "BulkyBook (v2)", note: "Earlier MVC project" },
+    { id: "mini-h2all", name: "Mini H2ALL", note: "Capstone" },
+] as const
+
+export type WorkId = (typeof WORK)[number]["id"]
+
+/*
+ * Where each skill was used. Every entry is backed by PROJECTS, EXPERIENCE, PROFILE.summary or one of the two case study
+ * pages. Skills that none of them mention stay out of this list and are shown without a link to any work.
+ */
+export const SKILL_USE: Partial<Record<Skill, readonly WorkId[]>> = {
+    "C#": ["h2all", "thuy-nga", "bulkybook"],
+    "ASP.NET Core Web API": ["thuy-nga", "fpt", "nzwalks", "mini-h2all"],
+    "EF Core": ["thuy-nga", "nzwalks", "mini-h2all"],
+    Logging: ["fpt"],
+    "SQL Server": ["h2all", "thuy-nga", "fpt", "nzwalks"],
+    MySQL: ["h2all", "bulkybook"],
+    PostgreSQL: ["mini-h2all"],
+    Indexing: ["h2all"],
+    "Execution Plans": ["h2all"],
+    Transactions: ["thuy-nga"],
+    "Stored Procedures": ["h2all"],
+    ReactJS: ["thuy-nga"],
+    "Next.js (App Router)": ["thuy-nga"],
+    TypeScript: ["thuy-nga"],
+    "Tailwind CSS": ["thuy-nga"],
+    REST: ["h2all"],
+    "WCF/SOAP": ["h2all"],
+    "Docker Compose": ["thuy-nga", "mini-h2all"],
+    nginx: ["thuy-nga"],
+    "GitHub Actions (CI)": ["thuy-nga"],
+    xUnit: ["thuy-nga", "mini-h2all"],
+    Playwright: ["thuy-nga"],
+    "Git/GitHub": ["thuy-nga", "fpt"],
+    "TFS (basic)": ["fpt"],
+    "Postman/Swagger": ["fpt"],
+    Debugging: ["h2all", "fpt"],
+    "Claude Code": ["thuy-nga"],
+    "Spec-first Tasks": ["thuy-nga"],
+    "PR Review": ["thuy-nga"],
+    "CI-gated Merges": ["thuy-nga"],
+    "WinForms (.NET Framework 4.8)": ["h2all"],
+    WPF: ["h2all"],
+    "DevExpress UI/Reporting": ["h2all"],
+    "ClickOnce Deployment": ["h2all"],
 }
 
 export const THUY_NGA_LINKS = {
