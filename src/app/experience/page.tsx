@@ -31,7 +31,7 @@ export default function ExperiencePage() {
                         className="pb-16 last:pb-0 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:pb-20"
                     >
                         <p className="font-mono text-sm leading-6 text-muted-foreground">{period}</p>
-                        <div className="mt-2 max-w-[46rem] lg:-mt-1.5">
+                        <div className="mt-2 max-w-[46rem] wrap-break-word lg:-mt-1.5">
                             <h2 className="text-balance text-title">{company}</h2>
                             <p className="mt-1 font-medium">{role}</p>
                             <p className="mt-3 text-pretty text-sm text-muted-foreground">{tech}</p>
