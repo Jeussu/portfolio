@@ -70,6 +70,8 @@ export default function RootLayout({
         <html
             lang="en"
             className={`${geistSans.variable} ${geistMono.variable} dark`}
+            // Smooth scrolling is for links within a page. A new page starts at its top at once.
+            data-scroll-behavior="smooth"
             suppressHydrationWarning
         >
             <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
