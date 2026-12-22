@@ -24,21 +24,25 @@ export const METRICS = [
         value: "~40%",
         label: "Report runtime improvement",
         description: "Improved heavy finance and reporting flows used by operations and finance teams.",
+        href: "/case-studies/h2all-fastlink#performance",
     },
     {
         value: "~30%",
         label: "Lower DB/query cost",
         description: "Reduced expensive report/query paths through plan review, query cleanup, and targeted indexing.",
+        href: "/case-studies/h2all-fastlink#performance",
     },
     {
         value: "30k+",
         label: "Rows handled reliably",
         description: "Supported large search and report flows where performance and usability both mattered in production.",
+        href: "/case-studies/h2all-fastlink#performance",
     },
     {
         value: "Cross-source",
         label: "Reconciliation accuracy",
         description: "Improved business-key mapping and beginning-balance handling to strengthen import debt reporting.",
+        href: "/case-studies/h2all-fastlink#reconciliation",
     },
 ]
 
