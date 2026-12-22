@@ -66,18 +66,22 @@ export default function RootLayout({
     children: React.ReactNode
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
-            <body
-                className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-background text-foreground antialiased transition-colors duration-300`}
-            >
+        // "dark" is the server default, so the theme is right before (or without) JavaScript.
+        // next-themes swaps the class before first paint when the visitor saved another choice.
+        <html
+            lang="en"
+            className={`${geistSans.variable} ${geistMono.variable} dark`}
+            suppressHydrationWarning
+        >
+            <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
                 />
                 <ThemeProvider
                     attribute="class"
-                    defaultTheme="system"
-                    enableSystem
+                    defaultTheme="dark"
+                    enableSystem={false}
                     disableTransitionOnChange
                 >
                     <MotionProvider>
