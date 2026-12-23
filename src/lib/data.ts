@@ -203,7 +203,7 @@ export const TRACE_SYSTEMS: [TraceSystem, TraceSystem] = [
         caseStudy: H2ALL.caseStudy,
         nodes: [
             { title: "WinForms / WPF client", description: "Operational screens and reporting" },
-            { title: "WCF + Web API", description: "Service wrappers and endpoints" },
+            { title: "WCF + Web API", description: "Typed requests through a service gateway" },
             { title: "Handler → BL → DL", description: "Validation, business rules, data access" },
             { title: "SQL Server / MySQL", description: "Reporting queries and reconciliation" },
         ],
@@ -235,7 +235,7 @@ export const REPORT_TRACE: { title: string; intro: string; layers: string[]; ste
     steps: [
         {
             title: "The report",
-            text: "A detailed import debt report in a legacy reporting flow. The beginning balances have to be right, because finance works with the result.",
+            text: "A detailed report of what customers owe for inbound shipments, by closing month, customer, invoice, and region. The beginning balances have to be right, because finance works with the result.",
             layer: 0,
         },
         {
@@ -250,7 +250,7 @@ export const REPORT_TRACE: { title: string; intro: string; layers: string[]; ste
         },
         {
             title: "The data",
-            text: "In the data layer (DL) and SQL, I identified the correct business key between legacy debt balances and shipment data. Incomplete keys are filtered out, which reduces incorrect matches.",
+            text: "In the data layer (DL) and SQL, I found the business key that connects legacy balances with shipments: customer and shipment reference together, not one field alone. Rows with an incomplete key are filtered out, which reduces incorrect matches.",
             layer: 3,
         },
         {
