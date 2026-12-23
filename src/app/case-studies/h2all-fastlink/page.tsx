@@ -281,7 +281,7 @@ export default function H2AllCaseStudy() {
                     <Prose>
                         <p>
                             This example shows the techniques behind that work: pushing filtering and aggregation into SQL,
-                            and indexing for the query.
+                            and indexing for the query. Both versions match debt by customer and reference together.
                         </p>
                     </Prose>
                     <QueryExample />

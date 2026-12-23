@@ -16,7 +16,7 @@ WHERE CONVERT(char(7), s.ArrivedAt, 120) = '2026-03';
 -- Then once for every shipment in the result:
 SELECT COALESCE(SUM(d.Amount), 0) AS DebtAmount
 FROM dbo.DebtEntries AS d
-WHERE d.ReferenceNo = @ReferenceNo;`,
+WHERE d.CustomerId = @CustomerId AND d.ReferenceNo = @ReferenceNo;`,
     },
     {
         id: "after",
@@ -26,13 +26,14 @@ WHERE d.ReferenceNo = @ReferenceNo;`,
         sql: `CREATE INDEX IX_Shipments_ArrivedAt
     ON dbo.Shipments (ArrivedAt) INCLUDE (ReferenceNo, CustomerId);
 
-CREATE INDEX IX_DebtEntries_ReferenceNo
-    ON dbo.DebtEntries (ReferenceNo) INCLUDE (Amount);
+CREATE INDEX IX_DebtEntries_Customer_Reference
+    ON dbo.DebtEntries (CustomerId, ReferenceNo) INCLUDE (Amount);
 
 SELECT s.ShipmentId, s.ReferenceNo, s.CustomerId,
        COALESCE(SUM(d.Amount), 0) AS DebtAmount
 FROM dbo.Shipments AS s
-LEFT JOIN dbo.DebtEntries AS d ON d.ReferenceNo = s.ReferenceNo
+LEFT JOIN dbo.DebtEntries AS d
+    ON d.CustomerId = s.CustomerId AND d.ReferenceNo = s.ReferenceNo
 WHERE s.ArrivedAt >= '20260301' AND s.ArrivedAt < '20260401'
 GROUP BY s.ShipmentId, s.ReferenceNo, s.CustomerId;`,
     },
