@@ -4,6 +4,7 @@ import { LayerExplorer, type Layer } from "@/components/case-study/layer-explore
 import { CaseStudyLayout, Prose, Section, SubSection } from "@/components/case-study/layout"
 import { Comparison, PlainList, Rows, StatStrip } from "@/components/shared/lists"
 import { QueryExample } from "@/components/case-study/query-example"
+import { TrackStep } from "@/components/shared/track"
 import { TextLink } from "@/components/ui/text-link"
 import { H2ALL, H2ALL_JOB, THUY_NGA } from "@/lib/data"
 import { pageMetadata } from "@/lib/metadata"
@@ -33,16 +34,16 @@ const sections = [
 ]
 
 const businessAreas = [
-    "Checkpoint",
-    "WareHouse",
+    "Checkpoints and parcel tracking",
+    "Warehouse",
     "Finance",
-    "DailySales / Pricing",
+    "Pricing and daily sales",
     "HR",
-    "GPS / Dispatch",
-    "International Operations",
+    "GPS and dispatch",
+    "International operations",
     "E-commerce",
-    "Reporting / BI",
-    "Internal Support / Tooling",
+    "Reporting and BI",
+    "Internal tooling",
 ]
 
 const layers: [Layer, Layer, Layer, Layer] = [
@@ -53,7 +54,7 @@ const layers: [Layer, Layer, Layer, Layer] = [
     },
     {
         name: H2ALL.layers[1],
-        role: "The service and network layer. Requests reach the business logic through a mix of WCF, Web API, and internal wrappers.",
+        role: "On the client, a network wrapper sends a typed request. On the server, a gateway passes it to the handler for that request type. WCF, Web API, and internal wrappers are in use side by side.",
         work: ["Following requests through the service wrappers", "Hybrid flows where wrappers, DTOs, and data validation all matter"],
     },
     {
@@ -76,15 +77,31 @@ const layers: [Layer, Layer, Layer, Layer] = [
     },
 ]
 
-const problems = [
+// In the order an inbound shipment passes them.
+const inboundSteps = [
     {
-        term: "Import finance and reporting",
-        text: "Receivables, debt, and revenue reporting: detailed import debt reports, beginning-balance logic, and report validation in finance-related flows.",
+        title: "Customs clearance",
+        text: "The clearance email for each inbound order: updating the data, uploading the files, and sending the emails in bulk.",
     },
     {
-        term: "Workflow-heavy operations",
-        text: "Import fee workflows, debt handoff, the approval workflow for international statement handover, and customs-clearance bulk mail.",
+        title: "Import fee statement",
+        text: "The statement of fees for an inbound shipment: its states, adjustment requests, and sending it on to debt collection.",
     },
+    {
+        title: "Statement handover",
+        text: "The approval of international statements before finance takes them over, with rules that depend on the type of revenue.",
+    },
+    {
+        title: "Import debt report",
+        text: "What customers owe per closing month, including the balance carried over from earlier months.",
+    },
+    {
+        title: "Import revenue summary",
+        text: "I refactored the logic of this report and checked it against the business rules.",
+    },
+]
+
+const needs = [
     {
         term: "Data correctness",
         text: "Reconciliation rules, multi-source aggregation, and validation of legacy reporting and business logic.",
@@ -99,7 +116,7 @@ const reconciliation: { cells: [string, string] }[] = [
     {
         cells: [
             "Legacy debt balances and shipment data come from different sources and have to be matched.",
-            "Identified the correct business-key relationship between legacy debt-balance data and shipment/reference data.",
+            "Found the business key that really connects them: customer and shipment reference together. One field alone was not enough.",
         ],
     },
     {
@@ -164,9 +181,10 @@ export default function H2AllCaseStudy() {
             <Section id="overview" title="What the system is">
                 <Prose>
                     <p>
-                        H2ALL / FastLink supports operations, finance, dispatch, reporting, and internal support processes
-                        across many parts of a logistics business. It is not a simple CRUD application but a workflow-heavy
-                        enterprise system with long-lived modules, legacy logic, and many integrations.
+                        H2ALL / FastLink runs the daily work of an express delivery and logistics company: receiving and
+                        tracking parcels, warehousing, international shipments and customs, pricing, billing, debt
+                        collection, HR, and reporting. It is not a simple CRUD application but a workflow-heavy enterprise
+                        system with long-lived modules, legacy logic, and many integrations.
                     </p>
                 </Prose>
                 <SubSection id="platform" title="A modular client-server system">
@@ -185,6 +203,12 @@ export default function H2AllCaseStudy() {
                             </li>
                         ))}
                     </ul>
+                    <Prose className="mt-6">
+                        <p>
+                            My work was in finance and international inbound shipments, and in the reports for both. The other
+                            areas are context.
+                        </p>
+                    </Prose>
                 </SubSection>
             </Section>
 
@@ -207,8 +231,24 @@ export default function H2AllCaseStudy() {
                         screens down to the SQL queries, to validate or improve the result.
                     </p>
                 </Prose>
-                <SubSection id="problems" title="The problems I worked on">
-                    <Rows rows={problems} />
+                <SubSection id="inbound-process" title="Where my work sits in the inbound process">
+                    <Prose>
+                        <p>
+                            An inbound international shipment moves from customs through fees and approval to the finance
+                            reports. I worked on these five points of that path, not on the whole of it.
+                        </p>
+                    </Prose>
+                    <ol className="mt-6 max-w-[42rem]">
+                        {inboundSteps.map(({ title, text }) => (
+                            <TrackStep key={title} className="pb-6 last:pb-0">
+                                <p className="font-medium">{title}</p>
+                                <p className="mt-1 text-pretty text-muted-foreground">{text}</p>
+                            </TrackStep>
+                        ))}
+                    </ol>
+                </SubSection>
+                <SubSection id="problems" title="What the work needed">
+                    <Rows rows={needs} />
                 </SubSection>
             </Section>
 
