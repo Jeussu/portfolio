@@ -57,12 +57,10 @@ export function RequestTrace() {
 
             stop()
             hasPlayedRef.current = true
-            setChosen(null)
 
             const finish = () => {
                 stopRef.current = null
                 setTrace(IDLE)
-                setChosen(null)
                 onDone?.()
             }
 
@@ -121,6 +119,7 @@ export function RequestTrace() {
     }
 
     const sendRequest = () => {
+        setChosen(null)
         const [first, , , last] = system.nodes
         setAnnouncement(`Request sent from ${first.title} to ${last.title}.`)
         play(() => setAnnouncement(`Response returned to ${first.title}.`))
