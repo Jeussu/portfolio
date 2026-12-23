@@ -205,8 +205,8 @@ export default function H2AllCaseStudy() {
                     </ul>
                     <Prose className="mt-6">
                         <p>
-                            My work was in finance and international inbound shipments, and in the reports for both. The other
-                            areas are context.
+                            My work was mainly in finance and international inbound shipments, and in the reports around them.
+                            The other areas are context.
                         </p>
                     </Prose>
                 </SubSection>
